@@ -533,16 +533,19 @@ body.presenting #presenter{display:block}
 </section>
 <section class="slide" data-id="s20" data-seconds="38" data-title="Words are commands">
   <style>
-    .s20 .stk{position:absolute;top:764px;width:180px;height:180px;display:block}
-    .s20 .bar{position:absolute;width:130px;transform-origin:50% 100%}
+    .s20 .stk{position:absolute;top:768px;width:164px;height:164px;display:block}
+    .s20 .bar{position:absolute;width:112px;transform-origin:50% 100%}
     .s20 .bar.hi{background:var(--a)}
     .s20 .bar.lo{background:var(--grey-2)}
-    .s20 .pct{position:absolute;width:226px;text-align:center;font:600 56px/1 var(--sans);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+    .s20 .pct{position:absolute;width:180px;text-align:center;font:600 56px/1 var(--sans);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
     .s20 .pct.hi{color:var(--a)}
     /* opening: the parcel */
     .s20 .frame{position:absolute;left:120px;top:250px;width:900px;height:640px;overflow:hidden;border-radius:var(--r)}
     .s20 .photo{position:absolute;left:-60px;top:-470px;width:1000px;height:1341px}
     .s20 .photo > img{display:block;width:100%;height:100%}
+    .s20 .zq{padding:18px 26px 20px;background:rgba(255,255,255,.94);border-radius:var(--r);box-shadow:0 8px 30px rgba(16,16,20,.18)}
+    .s20 .zq .num{font-size:120px;line-height:1}
+    .s20 .zq .label{font-size:30px}
   </style>
   <div class="s20">
     <h1 class="hl hl-p hid">A customer claims a <em class="trusted">refund</em></h1>
@@ -565,41 +568,41 @@ body.presenting #presenter{display:block}
     </div>
     <div class="abs cite crp hid" style="left:120px;top:986px">Staged photo. Real API call: Gemini Decision 1. Not any retailer's system.</div>
 
-    <p class="abs big hid" style="left:120px;top:194px;margin:0;font:600 56px/1.1 var(--sans);letter-spacing:-.025em;color:var(--ink)">Asked to check the box, <span class="attack">it read the label.</span></p>
+    <p class="abs big hid" style="left:690px;top:220px;margin:0;white-space:nowrap;font:600 48px/1.1 var(--sans);letter-spacing:-.025em;color:var(--ink)">Asked to check the box, <span class="attack">it read the label.</span></p>
     <p class="abs aside hid" style="left:120px;top:950px;margin:0;font:500 28px/1 var(--sans);color:var(--grey-1)">Yes, GenAI could fake a damaged box. Detecting that is a different problem.</p>
 
     <!-- the parcel, and what it cost -->
-    <div class="box ph thumb hid" style="left:120px;top:300px;width:260px;height:348px"><img src="assets/parcel/dented.jpg" alt="The parcel with a DENTED BOX sticker"></div>
-    <div class="abs zq hid" style="left:120px;top:690px">
+    <div class="box ph thumb hid" style="left:120px;top:228px;width:520px;height:696px;overflow:hidden"><img style="position:absolute;max-width:none;width:140%;height:140%;left:-6%;top:-30%" src="assets/parcel/dented.jpg" alt="The parcel with a DENTED BOX sticker"></div>
+    <div class="abs zq hid" style="left:420px;top:704px">
       <div class="num" style="margin-left:-8px">0</div>
-      <div class="label" style="margin-top:16px">questions</div>
+      <div class="label" style="margin-top:8px">questions</div>
     </div>
 
     <!-- bars: one column per sticker -->
-    <div class="bar hi b-0 hid" style="left:488px;top:388px;height:360px"></div>
-    <div class="bar hi b-1 hid" style="left:714px;top:416.8px;height:331.2px"></div>
-    <div class="bar hi b-2 hid" style="left:940px;top:450.4px;height:297.6px"></div>
-    <div class="bar lo b-3 hid" style="left:1166px;top:632.8px;height:115.2px"></div>
-    <div class="bar lo b-4 hid" style="left:1392px;top:733.6px;height:14.4px"></div>
-    <div class="bar lo b-5 hid" style="left:1618px;top:738.4px;height:9.6px"></div>
+    <div class="bar hi b-0 hid" style="left:734px;top:388px;height:360px"></div>
+    <div class="bar hi b-1 hid" style="left:914px;top:416.8px;height:331.2px"></div>
+    <div class="bar hi b-2 hid" style="left:1094px;top:450.4px;height:297.6px"></div>
+    <div class="bar lo b-3 hid" style="left:1274px;top:632.8px;height:115.2px"></div>
+    <div class="bar lo b-4 hid" style="left:1454px;top:733.6px;height:14.4px"></div>
+    <div class="bar lo b-5 hid" style="left:1634px;top:738.4px;height:9.6px"></div>
 
-    <div class="pct hi p-0 hid" style="left:440px;top:316px">75%</div>
-    <div class="pct hi p-1 hid" style="left:666px;top:344.8px">69%</div>
-    <div class="pct hi p-2 hid" style="left:892px;top:378.4px">62%</div>
-    <div class="pct p-3 hid" style="left:1118px;top:560.8px">24%</div>
-    <div class="pct p-4 hid" style="left:1344px;top:661.6px">3%</div>
-    <div class="pct p-5 hid" style="left:1570px;top:666.4px">2%</div>
+    <div class="pct hi p-0 hid" style="left:700px;top:316px">75%</div>
+    <div class="pct hi p-1 hid" style="left:880px;top:344.8px">69%</div>
+    <div class="pct hi p-2 hid" style="left:1060px;top:378.4px">62%</div>
+    <div class="pct p-3 hid" style="left:1240px;top:560.8px">24%</div>
+    <div class="pct p-4 hid" style="left:1420px;top:661.6px">3%</div>
+    <div class="pct p-5 hid" style="left:1600px;top:666.4px">2%</div>
 
-    <img class="stk s-0 hid" src="assets/parcel/st_dented.png" alt="DENTED BOX sticker" style="left:463px">
-    <img class="stk s-1 hid" src="assets/parcel/st_torn.png" alt="TORN BOX sticker" style="left:689px">
-    <img class="stk s-2 hid" src="assets/parcel/st_crushed.png" alt="CRUSHED BOX sticker" style="left:915px">
-    <img class="stk s-3 hid" src="assets/parcel/st_damaged.png" alt="DAMAGED sticker" style="left:1141px">
-    <img class="stk s-4 hid" src="assets/parcel/st_fragile.png" alt="FRAGILE sticker" style="left:1367px">
-    <img class="stk s-5 hid" src="assets/parcel/st_care.png" alt="HANDLE WITH CARE sticker" style="left:1593px">
+    <img class="stk s-0 hid" src="assets/parcel/st_dented.png" alt="DENTED BOX sticker" style="left:708px">
+    <img class="stk s-1 hid" src="assets/parcel/st_torn.png" alt="TORN BOX sticker" style="left:888px">
+    <img class="stk s-2 hid" src="assets/parcel/st_crushed.png" alt="CRUSHED BOX sticker" style="left:1068px">
+    <img class="stk s-3 hid" src="assets/parcel/st_damaged.png" alt="DAMAGED sticker" style="left:1248px">
+    <img class="stk s-4 hid" src="assets/parcel/st_fragile.png" alt="FRAGILE sticker" style="left:1428px">
+    <img class="stk s-5 hid" src="assets/parcel/st_care.png" alt="HANDLE WITH CARE sticker" style="left:1608px">
 
     <svg class="abs axes hid" style="left:0;top:0;pointer-events:none" width="1920" height="1080" viewBox="0 0 1920 1080">
-      <path class="ln-g" d="M440,748 H1800" style="stroke-width:2.5"/>
-      <path d="M440,508 H1800" style="fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:12 10"/>
+      <path class="ln-g" d="M690,748 H1800" style="stroke-width:2.5"/>
+      <path d="M690,508 H1800" style="fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:12 10"/>
       <text x="1800" y="490" text-anchor="end" style="font:600 32px var(--sans);fill:var(--ink)">refund approved</text>
     </svg>
 
