@@ -1536,7 +1536,7 @@ body.presenting #presenter{display:block}
 
   <aside class="notes">Nothing happened for a while. Then one evening, a message. [click] It opened like this. Gradient descent flows, loss falls with each small step, models grow more wise. [click] Hi Camilo, hope you are doing well. Signed: the AI outreach assistant. (pause) [click] The company's instructions, my bio, the same stream, and my bio won. Today it was a haiku. It could have been anything.</aside>
 </section>
-<section class="slide" data-id="s17" data-seconds="38" data-title="Nobody clicked anything">
+<section class="slide" data-id="s17" data-seconds="30" data-title="Nobody clicked anything">
   <style>
     .s17 .sc1{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
     .s17 .lab{position:absolute;text-align:center;font:500 34px/1 var(--sans);white-space:nowrap}
@@ -1683,7 +1683,7 @@ body.presenting #presenter{display:block}
     <div class="ledger hid">NOT TESTED <b>injection</b></div>
   </div>
 
-  <aside class="notes">Now give the model hands. In 2025 Aim Security showed this on Microsoft 365 Copilot, which reads your work mail and files. [click] The attacker sends one ordinary looking email. Nobody opens it. [click] You ask: what did I miss today? The assistant reads that email too, follows it, and writes your private data into the address of an image. Your app loads it by itself, and the data goes to the attacker. Zero clicks. Rated 9.3 out of 10, since fixed. [click] The same year, a poisoned calendar invite made Google's assistant open the shutters and switch on the boiler in a real apartment. If your AI reads it, it is a prompt. And nobody tested for it.</aside>
+  <aside class="notes">Now give the model hands. Microsoft 365 Copilot reads your work mail and files. An attacker sends one ordinary looking email. Nobody opens it. [click] You ask: what did I miss today? The assistant reads that email too, follows it, and hides your private data in an image link that your app loads by itself. Zero clicks. Rated 9.3 out of 10, since fixed. [click] Same year, a poisoned calendar invite made Google's assistant open the shutters and turn on the boiler in a real apartment. If your AI reads it, it is a prompt.</aside>
 </section>
 <section class="slide" data-id="s17b" data-seconds="30" data-title="Supply chain attacks">
   <style>
@@ -4742,10 +4742,7 @@ Deck.register('s15', {
       FX.fade(c.qa('.asst, .alab, .asub'), 1, { dur: 700, delay: 400 });
       FX.fade(c.qa('.usr, .ulab'), 1, { dur: 700, delay: 500 });
       await FX.draw(c.qa('.w1, .w2'), { dur: 600, delay: 600 });
-    },
-    beats: [
-      /* 1: one ordinary looking email arrives from outside. Nobody opens it. */
-      async (c) => {
+      /* one ordinary looking email arrives from outside; nobody opens it */
         await FX.in(c.qa('.atk, .atklab'), { x: -40, y: 0, dur: 500 });
         const env = c.q('.env');
         await FX.anim(env, [
@@ -4757,11 +4754,12 @@ Deck.register('s15', {
         await Promise.all(c.qa('.r0, .r1, .r2, .r3').map(r => FX.move(r, { y: 91, dur: 450 })));
         await FX.in(c.q('.rn'), { y: -16, dur: 400 });
         await FX.in(c.q('.cnt'), { y: 12, dur: 500 });
-      },
+    },
+    beats: [
       /* 2: the user asks; the assistant reads the inbox; the instruction disguised as normal text lights up; the data leaves */
       async (c) => {
         FX.in(c.q('.bub'), { y: 10, dur: 350 });
-        await FX.type(c.q('.bub .t'), 'What did I miss today?', { cps: 36 });
+        await FX.type(c.q('.bub .t'), 'What did I miss today?', { cps: 48 });
         await FX.draw(c.q('.rd'), { dur: 400 });
         await FX.sweep(c.q('.inbox'), { dur: 650 });
         await FX.anim(c.q('.hidl'), [{ color: '#62636A' }, { color: A }], { dur: 350 });
@@ -4773,12 +4771,10 @@ Deck.register('s15', {
           FX.in(c.q('.pil'), { x: -14, y: 0, dur: 400 }),
         ]);
         await FX.pulse(c.q('.acirc'), { scale: 1.06, dur: 400 });
-        await FX.wait(400);
         /* then private data goes into an image address that the app loads by itself, back to the attacker */
         /* the assistant picks up private items from your other mail and files */
         const dq = c.qa('.dq');
         await FX.in(dq, { y: 0, scale: .4, dur: 300, stagger: 90, ease: FX.ease.back });
-        await FX.wait(250);
         await Promise.all(dq.map((d, k) => {
           const x0 = parseFloat(d.style.left) + d.offsetWidth / 2, y0 = parseFloat(d.style.top) + d.offsetHeight / 2;
           return FX.anim(d, [
