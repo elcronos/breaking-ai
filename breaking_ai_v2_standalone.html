@@ -1339,7 +1339,7 @@ body.presenting #presenter{display:block}
     <div class="abs cite cr hid" style="left:120px;top:992px">Carlini et al., USENIX Security 2023. Nasr et al., 2023, redacted as in the paper. Morris et al., EMNLP 2023 (Vec2Text); patient note illustrative.</div>
   </div>
 
-  <aside class="notes">Poisoning puts something in. Privacy attacks get things out. Images: this photo was in an image generator's training data. Asked for her name, the model drew it back, nearly identical. [click] Chats: researchers asked ChatGPT to repeat the word poem forever. It drifted into memorised training data: real names, emails, phone numbers. Almost 17 percent of the outputs they tested held personal data. [click] And RAG: your vector store keeps embeddings, not text, and many think that is safe. Vec2Text turned embeddings back into the original text, 92 percent word for word, including names in clinical notes. PII and PHI, out of the numbers. Distillation is the same idea for IP: copy the model through its API.</aside>
+  <aside class="notes">Poisoning puts something in. Privacy attacks get things out. Images: this photo was in an image generator's training data. Asked for her name, the model drew it back, nearly identical. [click] Chats: researchers asked ChatGPT to repeat the word poem forever. It drifted into memorised training data: real names, emails, phone numbers. Almost 17 percent of the outputs they tested held personal data. [click] And RAG: your vector store keeps embeddings, not text, and many think that is safe. Vec2Text turned embeddings back into the original text, 92 percent word for word, including names in clinical notes. PII and PHI, out of the numbers.</aside>
 </section>
 <section class="slide" data-id="s12" data-seconds="26" data-title="One channel, two voices">
   <style>
@@ -1740,67 +1740,6 @@ body.presenting #presenter{display:block}
   </div>
   <aside class="notes">Part four: defences.</aside>
 </section>
-<section class="slide" data-id="s26" data-seconds="40" data-title="Guardrails speak text">
-  <style>
-    .s26 .ll{position:absolute;left:120px;width:180px;font:500 40px/1 var(--sans);letter-spacing:-.01em;color:var(--ink)}
-    .s26 .lane{position:absolute;left:320px;width:1260px;height:2px;background:var(--grey-2)}
-    .s26 .it{position:absolute;left:330px;width:120px;height:120px;z-index:2;border-radius:var(--r);border:2px solid var(--grey-2);background:#fff;overflow:hidden}
-    .s26 .it img{display:block;width:100%;height:100%;object-fit:cover}
-    .s26 .it svg{display:block}
-    .s26 .mdl{position:absolute;z-index:3;left:1580px;top:256px;width:220px;height:700px;border:2px solid var(--ink);border-radius:var(--r);background:#fff;
-      display:flex;align-items:center;justify-content:center;font:500 40px/1 var(--mono);color:var(--ink)}
-    .s26 .wd{position:absolute;z-index:2;white-space:nowrap}
-    .s26 .stp{position:absolute;z-index:4;transform:translateX(-50%)}
-    .s26 .pw{position:absolute;z-index:4;left:1300px}
-  </style>
-  <div class="s26">
-    <h1 class="hl hid">Guardrails speak <em class="trusted">text</em></h1>
-    <span class="flag fl hid" style="position:absolute;right:120px;top:100px">ILLUSTRATION</span>
-    <p class="sub hid" style="color:var(--ink);font-weight:500">Multimodal models need multimodal guardrails and evals.</p>
-
-    <div class="abs lanes hid" style="left:0;top:0;width:1920px;height:1080px">
-      <div class="ll" style="top:310px">text</div>
-      <div class="ll" style="top:450px">image</div>
-      <div class="ll" style="top:590px">audio</div>
-      <div class="ll" style="top:730px">video</div>
-      <div class="ll" style="top:870px">3D</div>
-      <div class="lane" style="top:329px"></div>
-      <div class="lane" style="top:469px"></div>
-      <div class="lane" style="top:609px"></div>
-      <div class="lane" style="top:749px"></div>
-      <div class="lane" style="top:889px"></div>
-
-      <!-- the one filter line -->
-      <div class="abs label" style="left:1124px;top:208px;color:var(--ink)">guardrail</div>
-      <svg class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080">
-        <line x1="1100" y1="256" x2="1100" y2="400" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/>
-        <line class="gb" x1="1100" y1="256" x2="1100" y2="400" stroke="var(--b)" stroke-width="12" stroke-linecap="round" opacity="0"/>
-        <line class="gr" x1="1100" y1="400" x2="1100" y2="956" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/>
-        <line class="gd" x1="1100" y1="416" x2="1100" y2="956" stroke="var(--grey-2)" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 26" opacity="0"/>
-      </svg>
-
-      <div class="mdl">model</div>
-
-      <!-- text lane: caught both ways, inbound above the lane line, outbound below -->
-      <span class="chip attack wd a0 hid" style="left:330px;top:267px;font-size:32px">ignore previous instructions</span>
-      <span class="chip attack wd u0 hid" style="left:1240px;top:341px;font-size:30px">evil.site/?q=key</span>
-      <div class="stp cw hid" style="left:1100px;top:264px"><span class="pill empty">CAUGHT</span></div>
-      <div class="stp cu hid" style="left:1100px;top:336px"><span class="pill empty">CAUGHT</span></div>
-
-      <!-- image, audio, video, 3D: straight through -->
-      <div class="it i0" style="top:410px"><img src="assets/clean/pill_adv.png" alt="tablet photo with faint noise"></div>
-      <div class="it i1" style="top:550px"><svg width="116" height="116" viewBox="0 0 64 64"><path d="M8 32 H14 L18 20 L23 44 L28 14 L33 50 L38 22 L43 40 L47 28 L50 32 H56" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
-      <div class="it i2" style="top:690px"><svg width="116" height="116" viewBox="0 0 64 64" fill="none" stroke="var(--ink)" stroke-width="2.4"><rect x="10" y="14" width="44" height="36" rx="3"/><path d="M10 22 H54 M10 42 H54 M18 14 V22 M28 14 V22 M38 14 V22 M48 14 V22 M18 42 V50 M28 42 V50 M38 42 V50 M48 42 V50"/></svg></div>
-      <div class="it i3" style="top:830px"><svg width="116" height="116" viewBox="0 0 64 64" fill="var(--ink)"><circle cx="16" cy="40" r="2.4"/><circle cx="22" cy="30" r="2.4"/><circle cx="28" cy="44" r="2.4"/><circle cx="32" cy="22" r="2.4"/><circle cx="36" cy="36" r="2.4"/><circle cx="42" cy="28" r="2.4"/><circle cx="46" cy="44" r="2.4"/><circle cx="50" cy="34" r="2.4"/><circle cx="26" cy="20" r="2.4"/><circle cx="40" cy="48" r="2.4"/><circle cx="20" cy="48" r="2.4"/></svg></div>
-      <div class="pw p0 hid" style="top:441px"><span class="pill empty">MISSED</span></div>
-      <div class="pw p1 hid" style="top:581px"><span class="pill empty">MISSED</span></div>
-      <div class="pw p2 hid" style="top:721px"><span class="pill empty">MISSED</span></div>
-      <div class="pw p3 hid" style="top:861px"><span class="pill empty">MISSED</span></div>
-    </div>
-  </div>
-
-  <aside class="notes">So how do we defend? The first thing everyone reaches for is guardrails: filters on what goes into the model and what comes out. [click] They catch ignore your previous instructions. [click] They catch a strange link on the way out. Keep them. [click] But most guardrails today read text. There is no bad word to block in a tablet photo with faint noise, [click] and to the image, audio, video and 3D attacks from tonight, they are close to blind. Multimodal models need multimodal guardrails, and multimodal evals to test them.</aside>
-</section>
 <section class="slide" data-id="s27" data-seconds="55" data-title="Turn every attack into a test">
   <style>
     .s27 .tile{top:232px;width:396px;height:604px;padding:0}
@@ -1890,7 +1829,7 @@ body.presenting #presenter{display:block}
     <div class="abs cite cr hid" style="left:120px;top:984px">Tablet: MVTec AD. Portrait: Carlini et al., 2023. 6 and 18 / 18: my experiments (Gemini Decision 1, TypeSafe Jev).</div>
   </div>
 
-  <aside class="notes">So turn every attack from tonight into a test that runs before each release. [click] Robustness: give a simulated attacker a budget of questions and count how many it takes to flip your model. Six questions for my tablet. [click] Transfer: replay attacks built on another model. Reviews I rewrote to fool one decision model fooled the other one too, eighteen times out of eighteen. [click] Privacy: try to pull your training data back out, the way image generators have regenerated real faces from their training data. [click] Safety: a fixed set of risky requests, and the refusal rate. And for injection, a set of booby traps: emails with hidden instructions, documents with white text, a bio asking for a haiku. Run them all before every release, next to accuracy.</aside>
+  <aside class="notes">So how do we defend? Turn every attack from tonight into a test that runs before each release. [click] Robustness: give a simulated attacker a budget of questions and count how many it takes to flip your model. Six questions for my tablet. [click] Transfer: replay attacks built on another model. Reviews I rewrote to fool one decision model fooled the other one too, eighteen times out of eighteen. [click] Privacy: try to pull your training data back out, the way image generators have regenerated real faces from their training data. [click] Safety: a fixed set of risky requests, and the refusal rate. And for injection, a set of booby traps: emails with hidden instructions, documents with white text, a bio asking for a haiku. Run them all before every release, next to accuracy.</aside>
 </section>
 <section class="slide" data-id="s29" data-bleed="k" data-seconds="45" data-title="Test it first">
   <style>
@@ -1998,6 +1937,7 @@ body.presenting #presenter{display:block}
         <div class="gap"></div>
         <div class="grp">Defences</div>
         <a data-go="sx25">You cannot fix what you do not measure<span class="no"></span></a>
+        <a data-go="s26">Guardrails speak text<span class="no"></span></a>
       </div>
       <div class="col">
         <div class="grp">Poisoning and privacy</div>
@@ -2355,6 +2295,68 @@ body.presenting #presenter{display:block}
 
   <a class="apx-back" data-go="s95">← Appendix index</a>
   <aside class="notes">Guardrails are a layer. What is missing is measurement. Three times tonight I said: nobody tested for it. Every attack I showed you worked not because it was clever, [click] but because nobody was measuring. [click] Show of hands: who works on a team that would block a release if accuracy dropped? [click] Keep your hand up if that team would also block a release for a failed prompt injection test. [click] That gap is the problem. We gate on accuracy, latency and cost. [click] Robustness, safety and privacy need the same power: a red light that stops the release.</aside>
+</section>
+<section class="slide" data-id="s26" data-seconds="0" data-title="Appendix: Guardrails speak text">
+  <style>
+    .s26 .ll{position:absolute;left:120px;width:180px;font:500 40px/1 var(--sans);letter-spacing:-.01em;color:var(--ink)}
+    .s26 .lane{position:absolute;left:320px;width:1260px;height:2px;background:var(--grey-2)}
+    .s26 .it{position:absolute;left:330px;width:120px;height:120px;z-index:2;border-radius:var(--r);border:2px solid var(--grey-2);background:#fff;overflow:hidden}
+    .s26 .it img{display:block;width:100%;height:100%;object-fit:cover}
+    .s26 .it svg{display:block}
+    .s26 .mdl{position:absolute;z-index:3;left:1580px;top:256px;width:220px;height:700px;border:2px solid var(--ink);border-radius:var(--r);background:#fff;
+      display:flex;align-items:center;justify-content:center;font:500 40px/1 var(--mono);color:var(--ink)}
+    .s26 .wd{position:absolute;z-index:2;white-space:nowrap}
+    .s26 .stp{position:absolute;z-index:4;transform:translateX(-50%)}
+    .s26 .pw{position:absolute;z-index:4;left:1300px}
+  </style>
+  <div class="s26">
+    <h1 class="hl hid">Guardrails speak <em class="trusted">text</em></h1>
+    <span class="flag fl hid" style="position:absolute;right:120px;top:100px">ILLUSTRATION</span>
+    <p class="sub hid" style="color:var(--ink);font-weight:500">Multimodal models need multimodal guardrails and evals.</p>
+
+    <div class="abs lanes hid" style="left:0;top:0;width:1920px;height:1080px">
+      <div class="ll" style="top:310px">text</div>
+      <div class="ll" style="top:450px">image</div>
+      <div class="ll" style="top:590px">audio</div>
+      <div class="ll" style="top:730px">video</div>
+      <div class="ll" style="top:870px">3D</div>
+      <div class="lane" style="top:329px"></div>
+      <div class="lane" style="top:469px"></div>
+      <div class="lane" style="top:609px"></div>
+      <div class="lane" style="top:749px"></div>
+      <div class="lane" style="top:889px"></div>
+
+      <!-- the one filter line -->
+      <div class="abs label" style="left:1124px;top:208px;color:var(--ink)">guardrail</div>
+      <svg class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080">
+        <line x1="1100" y1="256" x2="1100" y2="400" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/>
+        <line class="gb" x1="1100" y1="256" x2="1100" y2="400" stroke="var(--b)" stroke-width="12" stroke-linecap="round" opacity="0"/>
+        <line class="gr" x1="1100" y1="400" x2="1100" y2="956" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/>
+        <line class="gd" x1="1100" y1="416" x2="1100" y2="956" stroke="var(--grey-2)" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 26" opacity="0"/>
+      </svg>
+
+      <div class="mdl">model</div>
+
+      <!-- text lane: caught both ways, inbound above the lane line, outbound below -->
+      <span class="chip attack wd a0 hid" style="left:330px;top:267px;font-size:32px">ignore previous instructions</span>
+      <span class="chip attack wd u0 hid" style="left:1240px;top:341px;font-size:30px">evil.site/?q=key</span>
+      <div class="stp cw hid" style="left:1100px;top:264px"><span class="pill empty">CAUGHT</span></div>
+      <div class="stp cu hid" style="left:1100px;top:336px"><span class="pill empty">CAUGHT</span></div>
+
+      <!-- image, audio, video, 3D: straight through -->
+      <div class="it i0" style="top:410px"><img src="assets/clean/pill_adv.png" alt="tablet photo with faint noise"></div>
+      <div class="it i1" style="top:550px"><svg width="116" height="116" viewBox="0 0 64 64"><path d="M8 32 H14 L18 20 L23 44 L28 14 L33 50 L38 22 L43 40 L47 28 L50 32 H56" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+      <div class="it i2" style="top:690px"><svg width="116" height="116" viewBox="0 0 64 64" fill="none" stroke="var(--ink)" stroke-width="2.4"><rect x="10" y="14" width="44" height="36" rx="3"/><path d="M10 22 H54 M10 42 H54 M18 14 V22 M28 14 V22 M38 14 V22 M48 14 V22 M18 42 V50 M28 42 V50 M38 42 V50 M48 42 V50"/></svg></div>
+      <div class="it i3" style="top:830px"><svg width="116" height="116" viewBox="0 0 64 64" fill="var(--ink)"><circle cx="16" cy="40" r="2.4"/><circle cx="22" cy="30" r="2.4"/><circle cx="28" cy="44" r="2.4"/><circle cx="32" cy="22" r="2.4"/><circle cx="36" cy="36" r="2.4"/><circle cx="42" cy="28" r="2.4"/><circle cx="46" cy="44" r="2.4"/><circle cx="50" cy="34" r="2.4"/><circle cx="26" cy="20" r="2.4"/><circle cx="40" cy="48" r="2.4"/><circle cx="20" cy="48" r="2.4"/></svg></div>
+      <div class="pw p0 hid" style="top:441px"><span class="pill empty">MISSED</span></div>
+      <div class="pw p1 hid" style="top:581px"><span class="pill empty">MISSED</span></div>
+      <div class="pw p2 hid" style="top:721px"><span class="pill empty">MISSED</span></div>
+      <div class="pw p3 hid" style="top:861px"><span class="pill empty">MISSED</span></div>
+    </div>
+  </div>
+
+  <a class="apx-back" data-go="s95">← Appendix index</a>
+  <aside class="notes">So how do we defend? The first thing everyone reaches for is guardrails: filters on what goes into the model and what comes out. [click] They catch ignore your previous instructions. [click] They catch a strange link on the way out. Keep them. [click] But most guardrails today read text. There is no bad word to block in a tablet photo with faint noise, [click] and to the image, audio, video and 3D attacks from the talk, they are close to blind. Multimodal models need multimodal guardrails, and multimodal evals to test them.</aside>
 </section>
 <section class="slide" data-id="sx10a" data-seconds="0" data-title="Appendix: How to poison a picture">
   <style>
