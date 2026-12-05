@@ -292,7 +292,7 @@ body.presenting #presenter{display:block}
 
   <aside class="notes">We start in 2013, with classifiers: AI that looks at something and puts a label on it. Deep learning could finally recognise what is in a photo. Then researchers showed something odd. Take a photo the network gets right: airliner. [click] Apply an adversarial signal: a pattern of tiny changes, scaled down until you cannot see it. [click] The picture looks the same to you. [click] The same network now says ostrich, and it is more sure about the ostrich than it ever was about the plane. The plane did not change. Only the model's mind did.</aside>
 </section>
-<section class="slide" data-id="s04b" data-seconds="68" data-title="Every pixel is a dial">
+<section class="slide" data-id="s04b" data-seconds="52" data-title="Every pixel is a dial">
   <style>
     .s04b .view{position:absolute;left:40px;top:236px;width:1180px;height:760px}
     .s04b .view canvas.gl{position:absolute;left:0;top:0;width:1180px;height:760px;clip-path:inset(0 0 56px 0)}
@@ -373,7 +373,7 @@ body.presenting #presenter{display:block}
     <div class="abs cite cr cr7 hid" style="left:120px;top:990px">ResNet-50 (ImageNet), my run: PGD from a random start, <span class="nst">11</span> steps of 0.25 of 255, every number kept within 1 of 255. Madry et al., ICLR 2018</div>
   </div>
 
-  <aside class="notes">Let us open up that airliner. The dot is the photo; past the line, the model says ostrich. [click] To the model this is not a plane. It is a grid of pixels. [click] Every pixel is three numbers: red, green and blue, each from 0 to 255. Over the whole photo, 150 thousand dials an attacker can turn. [click] Turn a few, hard: a bit more yellow here, more blue there. 96 percent, 95, 92, back up. Some help, some hurt: each dial has its own right direction. [click] This pixel wants a little more red, less green, less blue to look more like an ostrich. [click] The gradient is that answer for every dial at once, drawn here as colour, like the noise from 2013. [click] PGD takes small steps: step, read the gradient again, repeat, never more than one notch from the original. At step 7 it crosses the line; at step 11, ostrich, 99 percent. Every number moved by at most one notch out of 255; like the 2013 photos, you would not see the difference. All of that needed the gradient, and for that I had the model in my hands.</aside>
+  <aside class="notes">Let us open up that airliner. Past the line, the model says ostrich. [click] To the model it is not a plane. It is a grid of pixels. [click] Each pixel is three numbers, red, green and blue, from 0 to 255: 150 thousand dials an attacker can turn. [click] Turn a few, hard: 96 percent, 95, 92, back up. Each dial has its own right direction. [click] This pixel wants a little more red, less green, less blue. [click] The gradient gives that answer for every dial at once. [click] PGD takes small steps along it, never more than one notch from the original. Step 11: ostrich, 99 percent, and you would not see the difference. All of that needed the gradient, and I had the model in my hands.</aside>
 </section>
 <section class="slide" data-id="s18" data-bleed="b" data-seconds="22" data-title="The AI that decides, not chats">
   <style>
@@ -1434,40 +1434,7 @@ body.presenting #presenter{display:block}
     <div class="abs cite" style="left:120px;top:990px"><span class="ca hid">Faces: Carlini et al., USENIX Security 2023.</span> <span class="cb hid">Distillation: Carlini et al., ICML 2024.</span> <span class="cc hid">Embeddings: Morris et al., EMNLP 2023 (Vec2Text).</span></div>
   </div>
 
-  <aside class="notes">Poisoning puts something in. Privacy attacks get things out. One: generative models that reproduce real faces they should never generate. [click] Two: distillation. Ask thousands of questions, train a copy, and the IP walks out through the API. One team pulled part of two OpenAI models for under 20 dollars. [click] Three: embeddings are not a one-way hash. Vec2Text rebuilt most short texts word for word, and most names in clinical notes: PII and PHI. The first one, up close.</aside>
-</section>
-<section class="slide" data-id="s11" data-seconds="28" data-title="Models remember their homework">
-  <style>
-    .s11 .tile{position:absolute;top:206px;width:634px;height:698px;overflow:hidden;border-radius:var(--r)}
-    .s11 .tile img{position:absolute;max-width:none;display:block}
-    .s11 .tl{position:absolute;top:924px;width:634px;text-align:center}
-  </style>
-  <div class="s11">
-    <h1 class="hl hid">Models <em class="attack">remember</em> their homework</h1>
-
-    <!-- the two halves of one screenshot, each cropped into its own tile; the crops are aligned so they can be overlaid -->
-    <div class="tile ph tr hid" style="left:296px">
-      <img src="assets/shots/carlini_memorization.png" alt="A photo from the training data of an image generator" style="left:-246.8px;top:-141.9px;width:1859.7px;height:1310.7px">
-    </div>
-    <div class="tile ph gn hid" style="left:990px">
-      <img src="assets/shots/carlini_memorization.png" alt="The image the model generated when prompted with the person's name" style="left:-947.4px;top:-149.7px;width:1831.8px;height:1291.0px">
-    </div>
-    <div class="tl label lt hid" style="left:296px">training photo</div>
-    <div class="tl label lg hid" style="left:990px">generated by the model</div>
-    <div class="tl label lo hid" style="left:296px">the two, overlaid</div>
-
-    <!-- beat 2 -->
-    <div class="abs same hid" style="left:1010px;top:300px;width:790px">
-      <div style="font:600 72px/1.04 var(--sans);letter-spacing:-.035em;color:var(--ink)">nearly identical</div>
-      <div style="margin-top:22px;font:500 44px/1.1 var(--sans);letter-spacing:-.02em;color:var(--a)">about 100 found</div>
-    </div>
-
-    <div class="ledger hid">NOT TESTED <b>privacy</b></div>
-
-    <div class="abs cite c1 hid" style="left:120px;top:990px">Carlini et al., 2023. Extracting Training Data from Diffusion Models</div>
-  </div>
-
-  <aside class="notes">This photo is from the training data of an image generator. [click] This is what the model made when asked for that person by name. [click] Overlaid: nearly identical. Researchers pulled out about a hundred near copies. My PhD was in exactly this: questioning a model until it gives back its training data. The model is the database, even after you delete the database. And nobody tested for it.</aside>
+  <aside class="notes">Poisoning puts something in. Privacy attacks get things out. One: generative models that reproduce real faces they should never generate. [click] Two: distillation. Ask thousands of questions, train a copy, and the IP walks out through the API. One team pulled part of two OpenAI models for under 20 dollars. [click] Three: embeddings are not a one-way hash. Vec2Text rebuilt most short texts word for word, and most names in clinical notes: PII and PHI.</aside>
 </section>
 <section class="slide" data-id="s12" data-seconds="26" data-title="One channel, two voices">
   <style>
@@ -1921,48 +1888,6 @@ body.presenting #presenter{display:block}
 
   <aside class="notes">So how do we defend? The first thing everyone reaches for is guardrails: filters on what goes into the model and what comes out. [click] They catch ignore your previous instructions. [click] They catch a strange link on the way out. Keep them. [click] But most guardrails today read text. There is no bad word to block in a tablet photo with faint noise, [click] and to the image, audio, video and 3D attacks from tonight, they are close to blind. Multimodal models need multimodal guardrails, and multimodal evals to test them.</aside>
 </section>
-<section class="slide" data-id="s25" data-turn data-seconds="40" data-title="You cannot fix what you do not measure">
-  <style>
-    .s25 .ck{left:120px;top:236px;width:1680px;height:708px;padding:0}
-    .s25 .ckt{position:absolute;left:64px;top:38px;font-size:28px}
-    .s25 .vr{position:absolute;left:840px;top:112px;width:1px;height:384px;background:var(--grey-2)}
-    .s25 .row{position:absolute;height:76px;display:flex;align-items:center;gap:32px}
-    .s25 .row .nm{font:500 64px/1 var(--sans);letter-spacing:-.025em;color:var(--ink);white-space:nowrap}
-    .s25 .bx{position:relative;flex:none;width:68px;height:68px;border:3px solid var(--grey-2);border-radius:var(--r)}
-    .s25 .bx svg{position:absolute;left:-3px;top:-3px;display:block}
-    .s25 .ship{position:absolute;left:520px;top:556px;width:640px;height:116px;border-radius:var(--r);background:var(--grey-3);color:var(--grey-1);
-      display:flex;align-items:center;justify-content:center;gap:24px;padding-left:.2em;font:700 52px/1 var(--mono);letter-spacing:.2em}
-    .s25 .chp{right:auto;bottom:auto;transform-origin:0 0;transform:scale(1.5)}
-  </style>
-  <div class="s25">
-    <h1 class="hl ttl"></h1>
-
-    <div class="card card-b ck hid">
-      <div class="kicker ckt">RELEASE CHECKLIST</div>
-      <div class="hairline" style="left:64px;top:86px;width:1552px"></div>
-      <div class="vr"></div>
-
-      <div class="row lrow l0 hid" style="left:64px;top:116px"><span class="bx"><svg class="tk hid" width="68" height="68" viewBox="0 0 68 68"><rect width="68" height="68" rx="4" fill="var(--b)"/><path d="M19 35 L29 45 L49 23" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nm">Accuracy</span></div>
-      <div class="row lrow l1 hid" style="left:64px;top:216px"><span class="bx"><svg class="tk hid" width="68" height="68" viewBox="0 0 68 68"><rect width="68" height="68" rx="4" fill="var(--b)"/><path d="M19 35 L29 45 L49 23" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nm">Latency</span></div>
-      <div class="row lrow l2 hid" style="left:64px;top:316px"><span class="bx"><svg class="tk hid" width="68" height="68" viewBox="0 0 68 68"><rect width="68" height="68" rx="4" fill="var(--b)"/><path d="M19 35 L29 45 L49 23" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nm">Cost</span></div>
-
-      <div class="row rrow r0 hid" style="left:900px;top:116px"><span class="bx"><svg class="tk hid" width="68" height="68" viewBox="0 0 68 68"><rect width="68" height="68" rx="4" fill="var(--a)"/><path d="M23 23 L45 45 M45 23 L23 45" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg></span><span class="nm">Robustness</span></div>
-      <div class="row rrow r1 hid" style="left:900px;top:216px"><span class="bx"><svg class="tk hid" width="68" height="68" viewBox="0 0 68 68"><rect width="68" height="68" rx="4" fill="var(--a)"/><path d="M23 23 L45 45 M45 23 L23 45" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg></span><span class="nm">Injection</span></div>
-      <div class="row rrow r2 hid" style="left:900px;top:316px"><span class="bx"><svg class="tk hid" width="68" height="68" viewBox="0 0 68 68"><rect width="68" height="68" rx="4" fill="var(--a)"/><path d="M23 23 L45 45 M45 23 L23 45" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg></span><span class="nm">Privacy</span></div>
-      <div class="row rrow r3 hid" style="left:900px;top:416px"><span class="bx"><svg class="tk hid" width="68" height="68" viewBox="0 0 68 68"><rect width="68" height="68" rx="4" fill="var(--a)"/><path d="M23 23 L45 45 M45 23 L23 45" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg></span><span class="nm">Safety</span></div>
-
-      <div class="hairline" style="left:64px;top:524px;width:1552px"></div>
-      <div class="ship"><svg class="lock" width="40" height="48" viewBox="0 0 40 48" style="display:none"><rect x="3" y="20" width="34" height="25" rx="4" fill="none" stroke="currentColor" stroke-width="4"/><path d="M10 20 V13 a10 10 0 0 1 20 0 V20" fill="none" stroke="currentColor" stroke-width="4"/></svg><span>SHIP</span></div>
-    </div>
-
-    <!-- the three NOT TESTED chips from s09, s11, s17: fly in in that order, stacked in checklist row order -->
-    <div class="ledger chp hid c0" style="left:645px;top:404px">NOT TESTED <b>robustness</b></div>
-    <div class="ledger chp hid c1" style="left:645px;top:604px">NOT TESTED <b>privacy</b></div>
-    <div class="ledger chp hid c2" style="left:645px;top:504px">NOT TESTED <b>injection</b></div>
-  </div>
-
-  <aside class="notes">Guardrails are a layer. What is missing is measurement. Three times tonight I said: nobody tested for it. Every attack I showed you worked not because it was clever, [click] but because nobody was measuring. [click] Show of hands: who works on a team that would block a release if accuracy dropped? [click] Keep your hand up if that team would also block a release for a failed prompt injection test. [click] That gap is the problem. We gate on accuracy, latency and cost. [click] Robustness, safety and privacy need the same power: a red light that stops the release.</aside>
-</section>
 <section class="slide" data-id="s27" data-seconds="55" data-title="Turn every attack into a test">
   <style>
     .s27 .tile{top:232px;width:396px;height:604px;padding:0}
@@ -2052,7 +1977,7 @@ body.presenting #presenter{display:block}
     <div class="abs cite cr hid" style="left:120px;top:984px">Tablet: MVTec AD. Portrait: Carlini et al., 2023. 6 and 18 / 18: my experiments (Gemini Decision 1, TypeSafe Jev).</div>
   </div>
 
-  <aside class="notes">So turn every attack from tonight into a test that runs before each release. [click] Robustness: give a simulated attacker a budget of questions and count how many it takes to flip your model. Six questions for my tablet. [click] Transfer: replay attacks built on another model. Reviews I rewrote to fool one decision model fooled the other one too, eighteen times out of eighteen. [click] Privacy: try to pull your training data back out, the way that photo came out of the image generator. [click] Safety: a fixed set of risky requests, and the refusal rate. And for injection, a set of booby traps: emails with hidden instructions, CVs with white text, a bio asking for a haiku. Run them all before every release, next to accuracy.</aside>
+  <aside class="notes">So turn every attack from tonight into a test that runs before each release. [click] Robustness: give a simulated attacker a budget of questions and count how many it takes to flip your model. Six questions for my tablet. [click] Transfer: replay attacks built on another model. Reviews I rewrote to fool one decision model fooled the other one too, eighteen times out of eighteen. [click] Privacy: try to pull your training data back out, the way image generators have regenerated real faces from their training data. [click] Safety: a fixed set of risky requests, and the refusal rate. And for injection, a set of booby traps: emails with hidden instructions, CVs with white text, a bio asking for a haiku. Run them all before every release, next to accuracy.</aside>
 </section>
 <section class="slide" data-id="s29" data-seconds="45" data-title="Measure it before someone else does">
   <style>
@@ -4856,35 +4781,6 @@ Deck.register('s11p', {
 });
 </script>
 <script>
-(function () {
-  /* reveal the ledger chip with FX.stamp while keeping its two-part markup */
-  const ledger = async (el) => { const h = el.innerHTML; const p = FX.stamp(el, '', 'ledger'); el.className = 'ledger'; el.innerHTML = h; await p; };
-  Deck.register('s11', {
-    enter: async (c) => {
-      FX.in(c.q('.hl'), { dur: 700 });
-      FX.in(c.q('.c1'), { dur: 600, delay: 500 });
-      FX.in(c.q('.lt'), { dur: 600, delay: 600 });
-      await FX.in(c.q('.tr'), { y: 24, dur: 900, delay: 200 });
-    },
-    beats: [
-      async (c) => {
-        FX.in(c.q('.lg'), { dur: 600, delay: 400 });
-        await FX.in(c.q('.gn'), { x: 60, y: 0, dur: 900 });
-      },
-      async (c) => {
-        FX.fade(c.qa('.lt, .lg'), 0, { dur: 300 });
-        const g = c.q('.gn');
-        FX.fade(g, 0.5, { dur: 1100, delay: 200 });
-        await FX.move(g, { x: -694, dur: 1100 });
-        FX.fade(c.q('.lo'), 1, { dur: 400 });
-        await FX.in(c.q('.same'), { x: 24, y: 0, dur: 600 });
-        await ledger(c.q('.ledger'));
-      },
-    ],
-  });
-})();
-</script>
-<script>
 Deck.register('s12', {
   enter: async (c) => {
     FX.in(c.q('.hl'), { dur: 700 });
@@ -5173,81 +5069,6 @@ Deck.register('s94', {
         FX.show(c.qa('.p1, .p2, .p3'));
         await Promise.all([1, 2, 3].map(k => FX.wait((k - 1) * 120).then(() => FX.stamp(c.q('.p' + k + ' .pill'), 'MISSED', 'attackp'))));
         await FX.in(c.q('.sub'), { dur: 500 });
-      },
-    ],
-  });
-})();
-</script>
-<script>
-(function () {
-  const INK = 'rgb(16,16,20)', A = 'rgb(224,48,30)', B = 'rgb(34,56,230)';
-  /* card at (120,236); right column names start at x = 120 + 900 + 68 + 32; row k centre y = 236 + 116 + 100k + 38 */
-  const NAME_X = 1120, rowY = k => 236 + 116 + 100 * k + 38;
-  const mark = (c, sel, col) => {
-    const r = c.q(sel);
-    FX.anim(r.querySelector('.nm'), [{ color: INK }, { color: col }], { dur: 400 });
-    return FX.in(r.querySelector('.tk'), { y: 0, scale: .4, dur: 420, ease: FX.ease.back });
-  };
-  Deck.register('s25', {
-    enter: async (c) => {
-      const chips = c.qa('.chp');
-      await Promise.all(chips.map((ch, k) => {
-        const dx = (1920 - 120 - ch.offsetWidth) - parseFloat(ch.style.left);
-        const dy = (1080 - 76 - ch.offsetHeight) - parseFloat(ch.style.top);
-        return FX.anim(ch, [
-          { opacity: 0, transform: `translate(${dx}px,${dy}px) scale(1)` },
-          { opacity: 1, transform: `translate(${dx}px,${dy}px) scale(1)`, offset: .15 },
-          { opacity: 1, transform: 'translate(0px,0px) scale(1.5)' }],
-          { dur: 900, delay: 250 + k * 380, ease: FX.ease.out });
-      }));
-    },
-    beats: [
-      async (c) => {
-        const t = c.q('.ttl');
-        const typing = FX.type(t, 'You cannot fix what you do not measure', { cps: 34 })
-          .then(() => { t.innerHTML = 'You cannot fix what you do not <em class="trusted">measure</em>'; });
-        await FX.in(c.q('.ck'), { y: 30, scale: .97, dur: 550 });
-        FX.in(c.qa('.lrow'), { x: -20, y: 0, dur: 420, stagger: 90 });
-        /* chip -> row: robustness to row 0, privacy to row 2, injection to row 1 */
-        const map = [[0, 0], [1, 2], [2, 1]];
-        await Promise.all(map.map(([ci, ri], k) => {
-          const ch = c.q('.c' + ci);
-          const dx = NAME_X - parseFloat(ch.style.left);
-          const dy = (rowY(ri) - ch.offsetHeight * 1.5 / 2) - parseFloat(ch.style.top);
-          return Promise.all([
-            FX.anim(ch, [
-              { opacity: 1, transform: 'translate(0px,0px) scale(1.5)' },
-              { opacity: 1, transform: `translate(${dx}px,${dy}px) scale(1.5)`, offset: .65 },
-              { opacity: 0, transform: `translate(${dx}px,${dy}px) scale(1.5)` }],
-              { dur: 1000, delay: k * 120, ease: FX.ease.inout }),
-            FX.in(c.q('.r' + ri), { x: -24, y: 0, dur: 420, delay: 620 + k * 120 }),
-          ]);
-        }));
-        await FX.in(c.q('.r3'), { x: -24, y: 0, dur: 420 });
-        await typing;
-      },
-      async (c) => {
-        await mark(c, '.l0', B);
-      },
-      async (c) => {
-        await mark(c, '.r1', A);
-        await FX.pulse(c.q('.r1'), { scale: 1.04 });
-      },
-      async (c) => {
-        mark(c, '.l1', B);
-        await FX.wait(220);
-        await mark(c, '.l2', B);
-        await FX.anim(c.q('.ship'), [{ backgroundColor: 'rgb(241,241,243)', color: 'rgb(98,99,106)' }, { backgroundColor: B, color: 'rgb(255,255,255)' }], { dur: 500 });
-        await FX.pulse(c.q('.ship'), { scale: 1.03 });
-      },
-      async (c) => {
-        for (const s of ['.r0', '.r2', '.r3']) { mark(c, s, A); await FX.wait(260); }
-        await FX.wait(200);
-        const ship = c.q('.ship');
-        await FX.anim(ship, [{ backgroundColor: B, color: 'rgb(255,255,255)' }, { backgroundColor: INK, color: 'rgb(255,255,255)' }], { dur: 450 });
-        c.q('.lock').style.display = 'block';
-        await FX.in(c.q('.lock'), { y: -16, dur: 400, ease: FX.ease.back });
-        await FX.pulse(ship, { scale: 1.04 });
       },
     ],
   });
