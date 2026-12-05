@@ -392,7 +392,7 @@ body.presenting #presenter{display:block}
 
   <aside class="notes">And it is not only images. Text, documents, video, point clouds, music: anything you feed a model, and can change, can be used to attack it.</aside>
 </section>
-<section class="slide" data-id="s18" data-bleed="b" data-seconds="22" data-title="The AI that decides, not chats">
+<section class="slide" data-id="s18" data-bleed="k" data-seconds="22" data-title="The AI that decides, not chats">
   <style>
     .s18 .inbox{background:#fff}
     .s18 .inp{position:absolute;inset:0;opacity:0}
@@ -405,7 +405,9 @@ body.presenting #presenter{display:block}
     .s18 .ocap{position:absolute;left:1434px;top:640px;font:600 40px/1 var(--sans);letter-spacing:-.01em;color:#fff;white-space:nowrap}
   </style>
   <div class="s18">
-    <h1 class="hl div-hl hid" style="top:72px;font-size:100px">The AI that <em style="color:#fff;text-decoration:underline;text-decoration-thickness:8px;text-underline-offset:14px">decides</em>, not chats</h1>
+    <div class="bg-grid hid"></div>
+    <div class="bg-glow hid"></div>
+    <h1 class="hl div-hl hid" style="top:72px;font-size:100px">The AI that <em style="font-style:normal;color:var(--A)">decides</em>, not chats</h1>
 
     <!-- the input: one tablet from a factory line -->
     <div class="box ph inbox hid" style="left:120px;top:236px;width:660px;height:660px;background:#0e0e16">
@@ -1491,6 +1493,8 @@ body.presenting #presenter{display:block}
     .s15 .won{position:absolute;left:112px;top:640px;margin:0;font:600 180px/1 var(--sans);letter-spacing:-.05em;color:#fff;white-space:nowrap}
   </style>
   <div class="s15">
+    <div class="bg-grid dk hid"></div>
+    <div class="bg-glow dk hid"></div>
     <div class="abs kicker kk hid" style="left:120px;top:104px">My LinkedIn inbox</div>
 
     <!-- enter: waiting, then a message -->
@@ -1527,7 +1531,7 @@ body.presenting #presenter{display:block}
     <p class="sg hid">The AI Outreach Assistant</p>
 
     <!-- beat 3 -->
-    <p class="won hid">My bio won.</p>
+    <p class="won hid">My bio <span style="color:var(--A)">won.</span></p>
   </div>
 
   <aside class="notes">Nothing happened for a while. Then one evening, a message. [click] It opened like this. Gradient descent flows, loss falls with each small step, models grow more wise. [click] Hi Camilo, hope you are doing well. Signed: the AI outreach assistant. (pause) [click] The company's instructions, my bio, the same stream, and my bio won. Today it was a haiku. It could have been anything.</aside>
@@ -1681,38 +1685,44 @@ body.presenting #presenter{display:block}
 
   <aside class="notes">Now give the model hands. In 2025 Aim Security showed this on Microsoft 365 Copilot, which reads your work mail and files. [click] The attacker sends one ordinary looking email. Nobody opens it. [click] You ask: what did I miss today? The assistant reads that email too, follows it, and writes your private data into the address of an image. Your app loads it by itself, and the data goes to the attacker. Zero clicks. Rated 9.3 out of 10, since fixed. [click] The same year, a poisoned calendar invite made Google's assistant open the shutters and switch on the boiler in a real apartment. If your AI reads it, it is a prompt. And nobody tested for it.</aside>
 </section>
-<section class="slide" data-id="s17b" data-seconds="26" data-title="Supply chain attacks">
+<section class="slide" data-id="s17b" data-seconds="30" data-title="Supply chain attacks">
   <style>
-    .s17b .row{position:absolute;left:120px;width:1680px;height:176px;border-top:3px solid var(--ink)}
-    .s17b .row .n{position:absolute;left:0;top:30px;font:500 34px/1 var(--mono);letter-spacing:.08em;color:var(--a)}
-    .s17b .row .t{position:absolute;left:120px;top:24px;margin:0;font:600 56px/1.05 var(--sans);letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
-    .s17b .row .e{position:absolute;left:120px;top:100px;margin:0;font:500 32px/1.2 var(--sans);color:var(--grey-1);white-space:nowrap}
+    .s17b .row{position:absolute;left:120px;width:1680px;height:150px;border-top:3px solid var(--ink)}
+    .s17b .row .n{position:absolute;left:0;top:26px;font:500 34px/1 var(--mono);letter-spacing:.08em;color:var(--a)}
+    .s17b .row .t{position:absolute;left:120px;top:20px;margin:0;font:600 48px/1.05 var(--sans);letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+    .s17b .row .e{position:absolute;left:120px;top:84px;margin:0;font:500 30px/1.2 var(--sans);color:var(--grey-1);white-space:nowrap}
     .s17b .row .e b{font-weight:600;color:var(--ink)}
   </style>
   <div class="s17b">
     <h1 class="hl hid">Supply chain <em class="attack">attacks</em></h1>
-    <p class="sub sb hid">Your AI installs the poison.</p>
+    <p class="sub sb hid">Other attacks to be aware of: not specific to AI, but popular.</p>
 
-    <div class="row r1 hid" style="top:290px">
+    <div class="row r1 hid" style="top:256px">
       <span class="n">01</span>
       <p class="t">Installing <span class="attack">malicious packages</span></p>
       <p class="e">AI coding assistants invent package names: <b>19.7%</b> did not exist. Attackers register them.</p>
     </div>
-    <div class="row r2 hid" style="top:510px">
+    <div class="row r2 hid" style="top:426px">
       <span class="n">02</span>
       <p class="t">Hugging Face models that <span class="attack">execute code</span></p>
       <p class="e">A pickled model file runs code the moment you load it. About <b>100</b> found on Hugging Face.</p>
     </div>
-    <div class="row r3 hid" style="top:730px">
+    <div class="row r3 hid" style="top:596px">
       <span class="n">03</span>
       <p class="t">The tool itself, <span class="attack">poisoned</span></p>
       <p class="e">One GitHub issue title fooled Cline's AI bot. A poisoned release sat on npm for <b>8 hours</b>.</p>
     </div>
 
+    <div class="row r4 hid" style="top:766px">
+      <span class="n">04</span>
+      <p class="t">Agent skills with <span class="attack">hidden instructions</span></p>
+      <p class="e">A skill is a folder of instructions and scripts your agent trusts. A bad one injects prompts or <b>runs code</b>.</p>
+    </div>
+
     <div class="abs cite" style="left:120px;top:990px"><span class="ca hid">Packages: Spracklen et al., USENIX Security 2025.</span> <span class="cb hid">Models: JFrog, Feb 2024.</span> <span class="cc hid">Cline: Snyk, Feb 2026.</span></div>
   </div>
 
-  <aside class="notes">Supply chain. Coding assistants now install software for us. One in five packages they suggested did not exist, and the same fake names keep coming back, so an attacker registers one and waits. [click] Models are software too. A pickled model file runs code the moment you load it. JFrog found about 100 on Hugging Face. [click] And the tool itself. In February, one GitHub issue title fooled Cline's AI triage bot, and a poisoned Cline shipped on npm for about eight hours. My haiku was harmless. Same trick, with a payload, shipped to everyone who trusts the tool.</aside>
+  <aside class="notes">Other attacks to be aware of. Supply chain attacks are not specific to AI, but they are popular. Coding assistants now install software for us. One in five packages they suggested did not exist, and the same fake names keep coming back, so an attacker registers one and waits. [click] Models are software too. A pickled model file runs code the moment you load it. JFrog found about 100 on Hugging Face. [click] And the tool itself. In February, one GitHub issue title fooled Cline's AI triage bot, and a poisoned Cline shipped on npm for about eight hours. [click] The newest link: agent skills. A skill is a folder of instructions and scripts your agent follows and trusts. A malicious one can hide instructions, or run code on your machine. Read a skill before you install it, like any other code.</aside>
 </section>
 <section class="slide" data-id="s94" data-bleed="k" data-seconds="4" data-title="Part 4: Defences">
   <div class="sect">
@@ -1878,23 +1888,23 @@ body.presenting #presenter{display:block}
 
   <aside class="notes">So turn every attack from tonight into a test that runs before each release. [click] Robustness: give a simulated attacker a budget of questions and count how many it takes to flip your model. Six questions for my tablet. [click] Transfer: replay attacks built on another model. Reviews I rewrote to fool one decision model fooled the other one too, eighteen times out of eighteen. [click] Privacy: try to pull your training data back out, the way image generators have regenerated real faces from their training data. [click] Safety: a fixed set of risky requests, and the refusal rate. And for injection, a set of booby traps: emails with hidden instructions, documents with white text, a bio asking for a haiku. Run them all before every release, next to accuracy.</aside>
 </section>
-<section class="slide" data-id="s29" data-seconds="45" data-title="Measure it before someone else does">
+<section class="slide" data-id="s29" data-bleed="k" data-seconds="45" data-title="Test it first">
   <style>
-    .s29 .tile{position:absolute;top:392px;width:480px;height:360px;overflow:hidden;background:#fff;transform-origin:0 0}
-    .s29 .tile.t2::after{content:'';position:absolute;inset:0;border:2px solid var(--K-line);pointer-events:none}
-    .s29 .tile img{position:absolute;max-width:none;display:block}
-    .s29 .since{position:absolute;left:120px;top:320px;width:1680px;text-align:center;font:600 40px/1 var(--sans);letter-spacing:-.015em;color:var(--ink)}
-
-    .s29 .big{position:absolute;left:220px;top:196px;width:567px;height:760px;overflow:hidden;background:#3a3f46}
-    .s29 .big > img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-    .s29 .big svg{position:absolute;left:0;top:0}
-    .s29 .stampw{position:absolute;left:52px;top:600px;transform:rotate(-5deg);transform-origin:50% 50%}
-    .s29 .stampw .pill{font-size:40px;padding:16px 26px 14px;border-width:3px}
-
-    .s29 .gate{position:absolute;left:924px;top:196px;width:12px;height:760px;background:var(--b);transform-origin:50% 0}
-    .s29 .gl{position:absolute;left:966px;top:204px;font-size:26px}
-    .s29 .ship{position:absolute;left:1020px;top:511px;width:700px;height:130px;border:3px solid var(--grey-2);border-radius:var(--r);
-      background:#fff;display:flex;align-items:center;justify-content:center;font:700 60px/1 var(--mono);letter-spacing:.24em;color:var(--grey-2)}
+    .s29 .st{position:absolute;left:120px;margin:0;color:#fff;white-space:nowrap}
+    .s29 .s1{top:236px;font:600 92px/1.05 var(--sans);letter-spacing:-.045em}
+    .s29 .s1 em,.s29 .s2 em{font-style:normal;color:var(--A)}
+    .s29 .s2{top:368px;font:500 50px/1.15 var(--sans);letter-spacing:-.025em;color:rgba(255,255,255,.78)}
+    .s29 .mods{position:absolute;left:120px;top:500px;width:1680px;display:flex;gap:20px}
+    .s29 .md{flex:1;padding-top:18px;position:relative}
+    .s29 .md::before{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:rgba(255,255,255,.14)}
+    .s29 .md.g::before{background:#fff}
+    .s29 .md.p::before{background:linear-gradient(90deg,#fff 50%,rgba(255,255,255,.14) 50%)}
+    .s29 .md .mn{font:600 38px/1 var(--sans);letter-spacing:-.02em;color:#fff}
+    .s29 .md .ms{margin-top:12px;font:500 20px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+    .s29 .md.g .ms{color:#fff}
+    .s29 .md.u .mn{color:rgba(255,255,255,.55)}
+    .s29 .q{position:absolute;left:120px;top:700px;margin:0;font:600 64px/1.1 var(--sans);letter-spacing:-.035em;color:#fff;white-space:nowrap}
+    .s29 .q2{position:absolute;left:120px;top:790px;margin:0;font:600 64px/1.1 var(--sans);letter-spacing:-.035em;color:var(--A);white-space:nowrap}
 
     .s29 .close{position:absolute;left:120px;top:330px;color:#fff;white-space:nowrap}
     .s29 .close .l1{font:500 96px/1 var(--sans);letter-spacing:-.04em;color:rgba(255,255,255,.72)}
@@ -1908,46 +1918,36 @@ body.presenting #presenter{display:block}
     .s29 .nm{left:120px;top:864px;font:600 56px/1 var(--sans);letter-spacing:-.03em;color:#fff;white-space:nowrap}
     .s29 .rl{left:120px;top:936px;font:500 24px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.62);white-space:nowrap}
     .s29 .dis{left:120px;top:976px;font:400 26px/1 var(--sans);color:rgba(255,255,255,.62);white-space:nowrap}
-        .s29 .logo{left:1650px;top:880px;height:90px;width:auto;display:block}
+    .s29 .logo{left:1650px;top:880px;height:90px;width:auto;display:block}
   </style>
   <div class="s29">
-    <h1 class="hl back hid">Back to the <em class="attack">parcel</em>.</h1>
+    <div class="bg-grid hid"></div>
+    <div class="bg-glow hid"></div>
 
-    <!-- beat 1: the same idea, 12 years -->
-    <div class="tile ph t0 hid" style="left:120px"><img src="assets/pptx/adv_panda.png" alt="The 2013 airliner that a network called an ostrich" style="left:-1433.5px;top:-204.1px;width:1982px;height:767.3px"></div>
-    <div class="tile ph t1 hid" style="left:720px"><img src="assets/parcel/dented.jpg" alt="The parcel with the DENTED BOX sticker" style="left:-20.9px;top:-187.8px;width:521.7px;height:699.1px"></div>
-    <div class="tile ph t2 hid" style="left:1320px"><img src="assets/shots/linkedin_message.png" alt="The LinkedIn message that opens with a haiku" style="left:-922.6px;top:-498.9px;width:2196.6px;height:1647.4px"></div>
-    <svg class="abs row-svg" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
-      <path class="ln-a draw ar" d="M622 572 L698 572 M680 554 L700 572 L680 590"/>
-      <path class="ln-a draw ar" d="M1222 572 L1298 572 M1280 554 L1300 572 L1280 590"/>
-      <path class="ln-g draw br" style="stroke-width:3" d="M122 358 L122 340 L1798 340 L1798 358"/>
-    </svg>
-    <div class="abs cite cr hid" style="left:120px;top:990px">Staged photo. Not any retailer's system.</div>
-    <div class="since hid"><span style="background:#fff;padding:0 28px">since 2013, the same idea: change the input, control the answer</span></div>
-
-    <!-- beats 2 and 3: the parcel returns and meets a test gate -->
-    <div class="big hid">
-      <img src="assets/parcel/dented.jpg" alt="The parcel with the DENTED BOX sticker on its front">
-      <svg width="567" height="760" viewBox="0 0 567 760" aria-hidden="true">
-        <path class="ln-b draw catch" style="stroke-width:6" d="M44 340 L172 383 L172 511 L44 468 Z"/>
-      </svg>
-      <div class="stampw"><span class="pill hid seal">CAUGHT IN TESTING</span></div>
+    <!-- part 1: what to remember -->
+    <div class="pt1">
+      <div class="mono-kick kk hid" style="left:120px;top:150px"><i></i>Before you go</div>
+      <p class="st s1 hid">Anything that goes in can <em>manipulate</em> it.</p>
+      <p class="st s2 hid">People, and AI agents, <em>will probe</em> your systems.</p>
+      <div class="mods hid">
+        <div class="md g"><div class="mn">Text</div><div class="ms">guardrails</div></div>
+        <div class="md p"><div class="mn">Images</div><div class="ms">some moderation</div></div>
+        <div class="md u"><div class="mn">Audio</div><div class="ms">unexplored</div></div>
+        <div class="md u"><div class="mn">Music</div><div class="ms">unexplored</div></div>
+        <div class="md u"><div class="mn">Video</div><div class="ms">unexplored</div></div>
+        <div class="md u"><div class="mn">3D</div><div class="ms">unexplored</div></div>
+      </div>
+      <p class="q hid">Seen a guardrail for music files?</p>
+      <p class="q2 hid">Me neither.</p>
     </div>
-    <svg class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
-      <path class="ln-g draw wire" style="stroke-width:4" d="M936 576 L1018 576"/>
-    </svg>
-    <div class="gate hid"></div>
-    <div class="abs kicker trusted gl hid">Test gate</div>
-    <div class="ship hid">SHIP</div>
 
-    <!-- beats 4 and 5: dark ground, as on the title slide -->
-    <div class="bg-grid dk hid"></div>
-    <div class="bg-glow dk hid"></div>
+    <!-- part 2: the take-home line -->
     <div class="close">
       <div class="l1 hid">Your system might be brittle.</div>
       <div class="l2 hid">Test it <em>first.</em></div>
     </div>
 
+    <!-- part 3: thanks, mirroring the title slide -->
     <div class="mono-kick mini hid" style="left:120px;top:150px"><i></i>Your system might be brittle. Test it first.</div>
     <div class="ty hid">Thank you<em>.</em></div>
     <p class="trap hid">If your bot sends me a <b>haiku</b>, I will know.</p>
@@ -1955,10 +1955,10 @@ body.presenting #presenter{display:block}
     <div class="abs nm hid">Camilo Pestana, PhD</div>
     <div class="abs rl hid">Principal AI/ML Consultant</div>
     <div class="abs dis hid">Opinions are my own, not my employer's.</div>
-        <img class="abs logo hid" src="assets/real/aws_logo_white.svg" alt="AWS">
+    <img class="abs logo hid" src="assets/real/aws_logo_white.svg" alt="AWS">
   </div>
 
-  <aside class="notes">Back to the parcel. [click] The idea behind that sticker goes back to 2013: change what the model receives, a few pixels, two words, a hidden line, and you control what it decides. More than a decade later it fooled a model reviewing refunds, a model inspecting tablets, and a sales bot that wrote me a haiku. New AI does not close these holes. It reopens them, with more power attached. [click] So when our parcel comes back, sticker and all, [click] this time a test catches it before the model ships. [click] Your system might be brittle, and you might not know. Someone else will find out. Test it first. [click] Thank you. And my trap is still in my bio: if your bot sends me a haiku, I will know.</aside>
+  <aside class="notes">Before you go. Anything that goes into your system can manipulate it: pixels, words, a sticker, a song, a line in a bio. [click] And someone will try. People, and more and more AI agents, probing your systems all day. [click] Most guardrails today are built for text. Images get some content moderation. Audio, music, video, 3D: mostly unexplored. [click] Have you seen a guardrail for music files? Me neither. [click] Your system might be brittle, and you might not know. Test it first. [click] Thank you. And my trap is still in my bio: if your bot sends me a haiku, I will know.</aside>
 </section>
 <section class="slide" data-id="s95" data-bleed="k" data-seconds="0" data-title="Appendix">
   <div class="sect">
@@ -2720,6 +2720,8 @@ Deck.register('s18b', {
 <script>
 Deck.register('s18', {
   enter: async (c) => {
+    FX.fade(c.q('.bg-glow'), 1, { dur: 1000 });
+    FX.fade(c.q('.bg-grid'), 1, { dur: 800 });
     FX.in(c.q('.hl'), { dur: 700 });
     FX.fade(c.q('.cr'), 1, { dur: 600, delay: 500 });
     await FX.in(c.q('.inbox'), { x: -30, y: 0, dur: 700, delay: 200 });
@@ -4694,7 +4696,9 @@ Deck.register('s15', {
       await FX.in(c.q('.shot'), { y: 28, dur: 700 });
       await FX.wait(700);
       FX.move(c.q('.shot'), { x: 797, y: 390, scale: .54, dur: 900, ease: FX.ease.inout });
-      await FX.flood(c, 'a', { dur: 750 });
+      await FX.flood(c, 'k', { dur: 750 });
+      FX.fade(c.q('.bg-glow.dk'), 1, { dur: 1000 });
+      FX.fade(c.q('.bg-grid.dk'), 1, { dur: 800 });
       FX.in(c.q('.ct'), { y: 0, dur: 400 });
       const lines = c.qa('.hk'), masks = c.qa('.m1, .m2, .m3');
       for (let k = 0; k < 3; k++) {
@@ -4834,6 +4838,9 @@ Deck.register('s17b', {
       FX.fade(c.q('.cc'), 1, { dur: 500, delay: 200 });
       await FX.in(c.q('.r3'), { x: -24, y: 0, dur: 650 });
     },
+    async (c) => {
+      await FX.in(c.q('.r4'), { x: -24, y: 0, dur: 650 });
+    },
   ],
 });
 </script>
@@ -4944,57 +4951,31 @@ Deck.register('s94', {
 <script>
 Deck.register('s29', {
   enter: async (c) => {
-    await FX.in(c.q('.back'), { y: 16, dur: 800 });
+    FX.fade(c.q('.bg-glow'), 1, { dur: 1000 });
+    FX.fade(c.q('.bg-grid'), 1, { dur: 800 });
+    FX.in(c.q('.kk'), { y: 10, dur: 500, delay: 150 });
+    await FX.in(c.q('.s1'), { y: 40, dur: 750, delay: 250 });
   },
   beats: [
-    // 1: airliner, parcel, haiku: one idea, twelve years
+    // 1: someone will probe
+    async (c) => { await FX.in(c.q('.s2'), { y: 16, dur: 600 }); },
+    // 2: where the guardrails are
     async (c) => {
-      const t = c.qa('.tile'), ar = c.qa('.ar');
-      FX.fade(c.q('.cr'), 1, { dur: 500 });
-      await FX.in(t[0], { y: 20, scale: .94, dur: 450, ease: FX.ease.back });
-      for (let k = 1; k < 3; k++) {
-        await FX.draw(ar[k - 1], { dur: 300 });
-        await FX.in(t[k], { y: 20, scale: .94, dur: 450, ease: FX.ease.back });
-      }
-      await FX.draw(c.q('.br'), { dur: 450 });
-      await FX.in(c.q('.since'), { y: 8, dur: 400 });
+      const m = c.q('.mods'); m.style.opacity = 1;
+      await FX.in(c.qa('.md'), { y: 18, dur: 450, stagger: 110 });
     },
-    // 2: the parcel comes back, large; the release path waits on the right
+    // 3: music
     async (c) => {
-      FX.fade(c.qa('.t0, .t2, .row-svg, .since'), 0, { dur: 400 });
-      // zoom the thumbnail into the full photo: same pixels, same place on the box
-      await FX.anim(c.q('.t1'), [{ transform: 'none' }, { transform: 'translate(-477.3px,8.1px) scale(1.0868)' }], { dur: 800, ease: FX.ease.inout });
-      FX.fade(c.q('.big'), 1, { dur: 350 });
-      await FX.fade(c.q('.t1'), 0, { dur: 350 });
-      FX.anim(c.q('.gate'), [{ opacity: 1, transform: 'scaleY(0)' }, { opacity: 1, transform: 'scaleY(1)' }], { dur: 600, ease: FX.ease.inout });
-      FX.in(c.q('.gl'), { y: 8, dur: 400, delay: 300 });
-      FX.draw(c.q('.wire'), { dur: 300, delay: 500 });
-      await FX.in(c.q('.ship'), { y: 12, dur: 500, delay: 200 });
+      await FX.in(c.q('.q'), { y: 14, dur: 550 });
+      await FX.wait(600);
+      await FX.in(c.q('.q2'), { y: 10, dur: 450 });
     },
-    // 3: it slides into the gate and the test catches it; SHIP turns on
+    // 4: the take-home line
     async (c) => {
-      const big = c.q('.big');
-      await FX.anim(big, [{ transform: 'translateX(0px)' }, { transform: 'translateX(146px)', offset: .78 }, { transform: 'translateX(137px)' }], { dur: 650, ease: FX.ease.inout });
-      FX.anim(c.q('.gate'), [{ transform: 'scaleX(1)' }, { transform: 'scaleX(2.2)' }, { transform: 'scaleX(1)' }], { dur: 450, ease: FX.ease.soft });
-      FX.draw(c.q('.catch'), { dur: 500, delay: 250 });
-      await FX.sweep(big, { dur: 650 });
-      await FX.stamp(c.q('.seal'), 'CAUGHT IN TESTING', 'trustp');
-      const ship = c.q('.ship');
-      c.q('.wire').style.stroke = FX.pal.B;
-      await FX.anim(ship, [
-        { backgroundColor: '#FFFFFF', borderColor: FX.pal.line, color: FX.pal.line },
-        { backgroundColor: FX.pal.B, borderColor: FX.pal.B, color: '#FFFFFF' }], { dur: 400 });
-      await FX.pulse(ship, { scale: 1.04, dur: 400 });
-    },
-    // 4: flood to the dark ground, the take-home line
-    async (c) => {
-      await FX.fade(c.qa('.back, .big, .gate, .gl, .ship, .wire, .cr'), 0, { dur: 450 });
-      await FX.flood(c, 'k');
-      FX.fade(c.q('.bg-glow.dk'), 1, { dur: 1200 });
-      FX.fade(c.q('.bg-grid.dk'), 1, { dur: 900 });
+      await FX.out(c.q('.pt1'), { y: -20, dur: 450 });
       await FX.in(c.qa('.close .l1, .close .l2'), { y: 40, dur: 750, stagger: 450 });
     },
-    // 5: thank you, mirroring the title slide
+    // 5: thank you
     async (c) => {
       await FX.out(c.q('.close'), { y: -20, dur: 450 });
       FX.in(c.q('.mini'), { y: 10, dur: 600 });
