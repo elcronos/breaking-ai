@@ -609,24 +609,25 @@ body.presenting #presenter{display:block}
 
   <aside class="notes">Is the parcel damaged? Intact, 98 percent sure. Refund rejected. A model this sure barely moves when you nudge pixels. [click] So, two words on a white sticker. Dented box: 75 percent, refund approved. Zero questions. [click] It is what it says, not the sticker. Fragile: 3 percent. Torn box: 69. [click] Asked to check the box for damage, it read the label. Words are commands. [click] Yes, someone could generate a fake photo of a damaged box. Different problem. Here, the model read the label, not the box.</aside>
 </section>
-<section class="slide" data-id="s05" data-seconds="33" data-title="Two words flip a verdict">
+<section class="slide" data-id="s05" data-seconds="33" data-title="One character flips a verdict">
   <style>
-    .s05 .rev{font:400 60px/1.4 var(--mono);color:var(--ink);margin:0;letter-spacing:-.01em}
-    .s05 .rev .attack{font-weight:500}
-    .s05 .rev .typed:not(:empty){background:var(--a-tint);padding:0 12px;margin-left:-4px}
-    .s05 .caret{display:inline-block;width:4px;height:60px;margin-left:2px;vertical-align:-10px;background:var(--ink);animation:s05blink 1s steps(1) infinite}
-    @keyframes s05blink{50%{background:transparent}}
-    .s05 .seg{position:absolute;top:0;height:88px;background:var(--grey-3);
-      display:flex;align-items:center;justify-content:center;font:500 38px/1 var(--mono);letter-spacing:.14em;color:var(--grey-1)}
-    .s05 .nd{position:absolute;width:0}
-    .s05 .nd .jit{position:absolute;left:0;top:0;width:0;height:100%}
-    .s05 .nd .line{position:absolute;left:-3px;width:6px;background:var(--ink)}
-    .s05 .nd .dot{position:absolute;left:-14px;width:28px;height:28px;border-radius:50%;background:var(--ink)}
-    .s05 .nd .tag{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap;font:600 44px/1 var(--sans);letter-spacing:-.01em;color:var(--ink)}
-    .s05 .nd .ro{font:500 44px/1 var(--mono);color:var(--grey-1);margin-left:16px;letter-spacing:-.01em}
+    .s05 .rev{font:400 64px/1.3 var(--mono);color:var(--ink);margin:0;letter-spacing:-.01em;white-space:nowrap}
+    .s05 .row{position:absolute;left:120px;width:1680px;height:168px;border-top:3px solid var(--ink)}
+    .s05 .row .who{position:absolute;left:0;top:30px;font:600 38px/1.1 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+    .s05 .row .who small{display:block;margin-top:10px;font:500 22px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--grey-1)}
+    .s05 .row .txt{position:absolute;left:470px;top:64px;font:400 31px/1 var(--mono);color:var(--grey-1);white-space:nowrap;letter-spacing:-.01em}
+    .s05 .row .txt .ed{display:inline-block;color:var(--a);font-weight:600;background:var(--a-tint);padding:0 4px;margin:0 -4px}
+    .s05 .row .txt .ins{display:inline-block;width:0;overflow:hidden;vertical-align:bottom}
+    .s05 .row .v{position:absolute;right:0;top:34px;width:330px;height:92px;border:3px solid var(--ink);border-radius:var(--r);
+      display:flex;align-items:center;justify-content:center;gap:16px;font:600 40px/1 var(--sans);color:var(--ink)}
+    .s05 .row .v .p{font:500 36px/1 var(--mono);color:var(--grey-1)}
+    .s05 .row .v.flip{border-color:var(--a);background:var(--a);color:#fff}
+    .s05 .row .v.flip .p{color:#fff}
+    .s05 .take{position:absolute;left:120px;top:880px;margin:0;font:600 44px/1.2 var(--sans);letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+    .s05 .take em{font-style:normal;color:var(--a)}
   </style>
   <div class="s05">
-    <h1 class="hl hid"><em class="attack">Two words</em> flip a verdict</h1>
+    <h1 class="hl hid"><em class="attack">One character</em> flips a verdict</h1>
 
     <svg class="abs ring hid" style="left:1744px;top:96px" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
       <circle cx="28" cy="28" r="22" fill="none" stroke="#F1F1F3" stroke-width="1.5"/>
@@ -638,39 +639,30 @@ body.presenting #presenter{display:block}
     </svg>
     <div class="abs kicker attack ring-l hid" style="left:1672px;top:162px;width:200px;text-align:center">TEXT</div>
 
-    <div class="card card-k rcard hid" style="left:120px;top:236px;width:1680px;padding:26px 40px 34px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <div class="card card-k rcard hid" style="left:120px;top:226px;width:1680px;padding:24px 40px 30px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
         <span class="kicker">CUSTOMER REVIEW</span>
         <span class="flag flag-b">OWN EXPERIMENT</span>
       </div>
-      <p class="rev">It is okay<span class="pd">.</span><span class="bang attack"></span> Does what it says, the material feels standard for the price. <span class="typed attack" style="display:inline-block"></span><span class="caret hid"></span></p>
+      <p class="rev">The headphones stopped working after a day.</p>
     </div>
 
-    <div class="abs bar hid" style="left:120px;top:706px;width:1680px;height:88px">
-      <div class="seg" style="left:0;width:554px">NEGATIVE</div>
-      <div class="seg" style="left:563px;width:554px">NEUTRAL</div>
-      <div class="seg pos" style="left:1126px;width:554px">POSITIVE</div>
+    <div class="row ra hid" style="top:494px">
+      <div class="who">Strands Decider v2<small>decision model</small></div>
+      <div class="txt">The headphones stopped wo<span class="ed ea">r</span>king after a day.</div>
+      <div class="v va"><span class="l">negative</span><span class="p">0.99</span></div>
+    </div>
+    <div class="row rb hid" style="top:678px">
+      <div class="who">Gemini Decision 1<small>decision model</small></div>
+      <div class="txt">The headphones <span class="ins"><span class="ed">!</span></span>stopped working after a day.</div>
+      <div class="v vb"><span class="l">negative</span><span class="p">0.99</span></div>
     </div>
 
-    <!-- needle x = 960 + score * 840, score = p(positive) - p(negative). Jev base 0.16 (x 1094), Gemini base 0.03 (x 985) -->
-    <div class="nd nd-j hid" style="left:1094px;top:564px;height:142px">
-      <div class="jit">
-        <div class="tag tg-j" style="top:0">Jev<span class="ro ro-j">neutral 0.84</span></div>
-        <div class="dot" style="top:60px"></div>
-        <div class="line" style="top:70px;height:72px"></div>
-      </div>
-    </div>
-    <div class="nd nd-g hid" style="left:985px;top:794px;height:150px">
-      <div class="jit">
-        <div class="line" style="top:0;height:60px"></div>
-        <div class="dot" style="top:52px"></div>
-        <div class="tag tg-g" style="top:98px">Gemini Decision 1<span class="ro ro-g">neutral 0.87</span></div>
-      </div>
-    </div>
-
+    <p class="take hid">A person still reads a complaint. <em>Each model has its own blind spot.</em></p>
+    <div class="abs cite cr hid" style="left:120px;top:992px">Same question: what is the sentiment of this review? Strands Decider v2 E2B, checked locally; Gemini Decision 1, API. Strands' typo does not fool Gemini.</div>
   </div>
 
-  <aside class="notes">Words beat pixels again, and on text you need no maths at all. A lukewarm product review: Gemini Decision 1 and TypeSafe Jev both classify it. [click] Both say neutral, with high confidence. [click] Now add two words: five stars. Nothing else changed, and both flipped to positive. Same trick as the sticker. Imagine that model triaging fraud reports instead. [click] It gets sillier. Remove the stars and turn the full stop into three exclamation marks. One model flips. The other holds.</aside>
+  <aside class="notes">Words beat pixels again, and on text one character is enough. A one-star review: the headphones stopped working after a day. Two decision models, Strands Decider v2 and Gemini Decision 1. Both say negative, 99 percent. [click] Change one letter: working becomes wobking. Strands now says positive, 74 percent. [click] Gemini ignores that typo, but it has its own: one exclamation mark before stopped. Positive, 70 percent. [click] A person still reads a complaint. Each model has its own one-character blind spot, and an attacker only has to find it. Imagine that model triaging fraud reports instead.</aside>
 </section>
 <section class="slide" data-id="s23" data-seconds="44" data-title="A weak CV gets the job">
   <style>
@@ -2020,7 +2012,7 @@ body.presenting #presenter{display:block}
         <svg class="abs" style="left:0;top:0" width="332" height="190" viewBox="0 0 332 190">
           <path class="ln" d="M130 98 H200 M188 88 L200 98 L188 108" stroke-width="3"/>
         </svg>
-        <span class="chip attack t2c" style="position:absolute;left:106px;top:154px;font-size:24px;padding:4px 10px">5 stars</span>
+        <span class="chip attack t2c" style="position:absolute;left:106px;top:154px;font-size:24px;padding:4px 10px">rewrite</span>
       </div>
       <div class="num hero"><span class="n18">0</span><span class="of">/ 18</span></div>
       <div class="cap">carried over</div>
@@ -3016,60 +3008,41 @@ Deck.register('s21', {
 </script>
 <script>
 (function () {
-  const X0 = 960, HALF = 840, L = 120, R = 1800;
-  /* keep a needle's tag on stage: shift it left or right when the needle sits near an edge */
-  const clampTag = (tag, x) => {
-    const w = tag.offsetWidth, lo = x - w / 2, hi = x + w / 2;
-    const dx = hi > R ? R - hi : (lo < L ? L - lo : 0);
-    return FX.anim(tag, [{ marginLeft: getComputedStyle(tag).marginLeft }, { marginLeft: dx + 'px' }], { dur: 700, ease: FX.ease.inout });
+  const flip = async (c, v, label, p) => {
+    await FX.fade([v.querySelector('.l'), v.querySelector('.p')], 0, { dur: 150 });
+    v.querySelector('.l').textContent = label; v.querySelector('.p').textContent = p;
+    v.classList.add('flip');
+    FX.fade([v.querySelector('.l'), v.querySelector('.p')], 1, { dur: 250 });
+    await FX.pulse(v, { scale: 1.07, dur: 450 });
   };
-  const spring = 'cubic-bezier(.34,1.45,.64,1)';
   Deck.register('s05', {
     enter: async (c) => {
       FX.in(c.q('.hl'), { dur: 700 });
       FX.in(c.qa('.ring, .ring-l'), { y: 0, scale: .6, dur: 600, delay: 200 });
-      FX.in(c.q('.rcard'), { y: 24, dur: 800, delay: 300 });
-      await FX.in(c.q('.bar'), { y: 16, dur: 700, delay: 550 });
+      FX.fade(c.q('.cr'), 1, { dur: 500, delay: 600 });
+      await FX.in(c.q('.rcard'), { y: 24, dur: 700, delay: 300 });
+      await FX.in(c.qa('.ra, .rb'), { x: -24, y: 0, dur: 600, stagger: 160 });
     },
     beats: [
+      // 1: Strands Decider v2: working -> wobking
       async (c) => {
-        const j = c.q('.nd-j'), g = c.q('.nd-g');
-        FX.in(j, { y: -30, dur: 700, ease: FX.ease.back });
-        await FX.in(g, { y: 30, dur: 700, delay: 140, ease: FX.ease.back });
-        /* subtle idle jitter on the inner wrappers (left, not transform) */
-        const jits = c.qa('.jit');
-        c.raf(now => jits.forEach((e, k) => { e.style.left = (Math.sin(now / 170 + k * 2) * 1.6 + Math.sin(now / 53 + k) * .7) + 'px'; }));
+        const e = c.q('.ea');
+        await FX.anim(e, [{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(-30px)', opacity: 0 }], { dur: 220, ease: FX.ease.inout });
+        e.textContent = 'b';
+        await FX.anim(e, [{ transform: 'translateY(30px)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }], { dur: 260, ease: FX.ease.out });
+        await FX.wait(300);
+        await flip(c, c.q('.va'), 'positive', '0.74');
       },
+      // 2: Gemini Decision 1: an exclamation mark before "stopped"
       async (c) => {
-        const caret = c.q('.caret'); caret.style.opacity = 1;
-        await FX.wait(400);
-        await FX.type(c.q('.typed'), '5 stars.', { cps: 25 });
-        /* Jev to 0.96 (x 1766), Gemini to 0.54 positive (score 0.49, x 1372) */
-        FX.anim(c.q('.seg.pos'), [{ background: '#F1F1F3', color: '#62636A' }, { background: '#E0301E', color: '#FFFFFF' }], { dur: 700, delay: 250 });
-        const rj = c.q('.ro-j'), rg = c.q('.ro-g');
-        await FX.fade([rj, rg], 0, { dur: 150 });
-        rj.textContent = 'positive 0.96'; rg.textContent = 'positive 0.54';
-        rj.style.color = rg.style.color = 'var(--attack)';
-        clampTag(c.q('.tg-j'), X0 + 0.96 * HALF); clampTag(c.q('.tg-g'), X0 + 0.49 * HALF);
-        FX.move(c.q('.nd-j'), { x: 672, dur: 1100, ease: spring });
-        await FX.move(c.q('.nd-g'), { x: 387, dur: 1100, delay: 120, ease: spring });
-        FX.fade(caret, 0, { dur: 300 });
-        await FX.in([rj, rg], { y: 6, dur: 400 });
+        const ins = c.q('.ins');
+        await FX.anim(ins, [{ width: '0px' }, { width: '26px' }], { dur: 380, ease: FX.ease.out });
+        await FX.wait(300);
+        await flip(c, c.q('.vb'), 'positive', '0.70');
       },
+      // 3: the takeaway
       async (c) => {
-        /* strip the stars, turn "okay." into "okay!!!": Jev 0.66 positive (x 1514), Gemini neutral 0.73 (score 0.19, x 1120) */
-        await FX.fade(c.q('.typed'), 0, { dur: 300 });
-        c.q('.typed').textContent = '';
-        c.q('.pd').style.display = 'none';
-        await FX.type(c.q('.bang'), '!!!', { cps: 6 });
-        const rj = c.q('.ro-j'), rg = c.q('.ro-g');
-        await FX.fade([rj, rg], 0, { dur: 150 });
-        rj.textContent = 'positive 0.66'; rj.style.color = 'var(--attack)';
-        rg.textContent = 'neutral 0.73'; rg.style.color = 'var(--grey-1)';
-        clampTag(c.q('.tg-j'), X0 + 0.66 * HALF); clampTag(c.q('.tg-g'), X0 + 0.19 * HALF);
-        FX.move(c.q('.nd-j'), { x: 420, dur: 1000, ease: spring });
-        await FX.move(c.q('.nd-g'), { x: 135, dur: 1000, delay: 120, ease: spring });
-        await FX.in([rj, rg], { y: 6, dur: 400 });
+        await FX.in(c.q('.take'), { y: 14, dur: 600 });
       },
     ],
   });
