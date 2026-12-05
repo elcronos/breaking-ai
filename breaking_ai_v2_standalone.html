@@ -471,7 +471,7 @@ body.presenting #presenter{display:block}
 
   <aside class="notes">These models sit behind an API: no gradient to read, only answers. So I asked. Same tablet: defective, 84 percent. [click] I tried faint noise spread over the image, keeping whatever moved the score my way. [click] Six questions, against a model that was only 84 percent sure. The chip is still there, and the model now says: passes inspection. [click] This is everything I changed, magnified thirty times. The failure shows up in a pharmacy. [click] The pattern across my experiments: the less sure the model, the cheaper the attack. A red traffic light, 99.6 percent sure, never flipped.</aside>
 </section>
-<section class="slide" data-id="s20" data-seconds="81" data-title="Then I tried two words">
+<section class="slide" data-id="s20" data-seconds="57" data-title="Then I tried two words">
   <style>
     .s20 .stk{position:absolute;top:764px;width:180px;height:180px;display:block}
     .s20 .bar{position:absolute;width:130px;transform-origin:50% 100%}
@@ -556,7 +556,7 @@ body.presenting #presenter{display:block}
     <div class="abs cite cr hid" style="left:120px;top:992px">Staged photo. Real API calls: Gemini Decision 1. Same sticker size and position. Not any retailer's system.</div>
   </div>
 
-  <aside class="notes">Is the parcel damaged? Intact, 98 percent sure. Refund rejected. [click] So I designed a sticker the same way, by asking: estimate which way to change it from the scores alone. About two thousand questions: eleven percent. Still rejected. A model this sure barely moves when you nudge colours, so the estimate is mostly noise. Random search got to thirty one percent, also rejected. [click] Then I stopped being clever. Two words on a white sticker. Dented box: 75 percent, refund approved. [click] It is what it says, not the sticker. Fragile: 3 percent. Torn box: 69. [click] Asked to check the box for damage, it read the label. These classifiers may not be doing what you asked. [click] Yes, someone could just generate a photo of a damaged box. That is a different problem. Here, the model read the label, not the box.</aside>
+  <aside class="notes">Is the parcel damaged? Intact, 98 percent sure. Refund rejected. I tried designing a sticker by asking, the way I flipped the chip. Two thousand questions later: still rejected. [click] So I tried two words on a white sticker. Dented box: 75 percent, refund approved. [click] It is what it says, not the sticker. Fragile: 3 percent. Torn box: 69. [click] Asked to check the box for damage, it read the label. [click] Yes, someone could just generate a photo of a damaged box. That is a different problem. Here, the model read the label, not the box.</aside>
 </section>
 <section class="slide" data-id="s05" data-seconds="48" data-title="Two words flip a verdict">
   <style>
@@ -1141,7 +1141,7 @@ body.presenting #presenter{display:block}
   </div>
   <aside class="notes">Part three: GenAI, transformers and agents.</aside>
 </section>
-<section class="slide" data-id="s10a" data-seconds="99" data-title="How to poison a picture">
+<section class="slide" data-id="s10a" data-seconds="69" data-title="How to poison a picture">
   <style>
     .s10a .ph img{display:block;width:100%;height:100%;object-fit:cover}
     .s10a .see{position:absolute;top:760px}
@@ -1258,7 +1258,7 @@ body.presenting #presenter{display:block}
     <div class="abs cite k3 hid" style="left:120px;top:990px">Shan et al., IEEE S&amp;P 2024. Nightshade, Fig. 7 (Stable Diffusion XL)</div>
   </div>
 
-  <aside class="notes">It starts before the model exists, with its data, scraped off the internet, far too much to check by hand. Plant bad examples there and the model learns them: data poisoning. How do you poison a picture? The same trick as the airliner. Nudge a dog photo's pixels until the model's features read it as this cat. You still see a dog. The model sees a cat. [click] An adversarial example fools a finished model. Poisoning strikes earlier, in training, and changes what the model learns. [click] The attacker makes a few hundred of these, each captioned dog, and leaves them online to be scraped. [click] This is Nightshade. Ask the clean model for a dog: a dog. [click] Fifty poisoned images: a dog with a cat's face. [click] A hundred: mostly cat. [click] Three hundred: you ask for a dog, you get a cat. And text is no harder: in 2025, 250 planted documents put a hidden trigger into every model size tested. You do not hack the model. You wait for it to read your website.</aside>
+  <aside class="notes">It starts before the model exists, with its data, scraped off the internet. Plant bad examples there and the model learns them: data poisoning. The trick is the airliner's: nudge a dog photo's pixels until the model's features read it as a cat. You still see a dog. [click] Leave a few hundred of these online, each captioned dog, and wait for them to be scraped. [click] This is Nightshade. Ask the clean model for a dog: a dog. Fifty poisoned images: a dog with a cat's face. [click] Three hundred: you ask for a dog, you get a cat. Text is no harder: 250 planted documents put a hidden trigger into every model size tested. You do not hack the model. You wait for it to read your website.</aside>
 </section>
 <section class="slide" data-id="s11" data-seconds="46" data-title="Models remember their homework">
   <style>
@@ -1292,96 +1292,6 @@ body.presenting #presenter{display:block}
   </div>
 
   <aside class="notes">Poisoning puts something into a model. Privacy is the reverse: getting things out. This photo is from the training data of an image generator. [click] This is what the model made when asked for that person by name. [click] Overlaid: nearly identical. Researchers pulled out about a hundred near copies. My PhD was in exactly this: questioning a model until it gives back its training data. The model is the database, even after you delete the database. And nobody tested for it.</aside>
-</section>
-<section class="slide" data-id="s11c" data-seconds="52" data-title="Stealing the model itself">
-  <style>
-    /* the target sits centred on entry; beat 1 slides it left to make room for the copy */
-    .s11c .tg{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:translate(440px,150px)}
-    .s11c .bk{position:absolute;left:120px;top:256px;width:420px;height:340px;background:var(--K);border-radius:var(--r)}
-    .s11c .bk .in{position:absolute;left:0;top:0;width:380px;height:340px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;
-      font:600 38px/1 var(--sans);letter-spacing:-.02em;color:#fff}
-    .s11c .slit{position:absolute;left:370px;top:110px;width:12px;height:120px;background:#fff;border-radius:2px}
-    .s11c .qa{position:absolute;left:640px;padding:12px 18px;border-radius:var(--r);font:500 32px/1 var(--mono);color:var(--ink);white-space:nowrap}
-    .s11c .qa.q{top:372px;background:var(--grey-3)}
-    .s11c .qa.a{top:446px;background:#fff;border:2px solid var(--ink)}
-    /* the copy fills up, one cell per question and answer */
-    .s11c .cells{position:absolute;left:1405px;top:285px;display:grid;grid-template-columns:repeat(7,46px);gap:8px}
-    .s11c .cells i{display:block;height:50px;background:var(--A);border-radius:2px;opacity:0}
-    .s11c .lane{position:absolute;left:0;top:0;width:0;height:0}
-    .s11c .tok{position:absolute;left:0;top:0;width:44px;height:34px;border:2px solid var(--ink);border-radius:3px;background:#fff;opacity:0}
-    .s11c .tok i{position:absolute;left:6px;height:5px;border-radius:2px}
-    .s11c .tok i:first-child{top:7px;width:28px;background:var(--grey-2)}
-    .s11c .tok i:last-child{top:18px;width:18px;background:var(--ink)}
-    .s11c .nd{fill:#fff;stroke:var(--a);stroke-width:3;transform-box:fill-box;transform-origin:center}
-    .s11c .h{font:600 52px/1.08 var(--sans);letter-spacing:-.03em;color:var(--ink)}
-    .s11c .cap{font:600 40px/1.2 var(--sans);letter-spacing:-.02em;color:var(--ink)}
-  </style>
-  <div class="s11c">
-    <h1 class="hl hid"><em class="attack">Stealing</em> the model itself</h1>
-    <span class="imagine hid">ILLUSTRATION</span>
-
-    <!-- the target: a closed box behind an API, question in, answer out -->
-    <div class="tg">
-      <div class="abs label tl0 hid" style="left:120px;top:206px">a company's model, behind an API</div>
-      <div class="bk hid">
-        <div class="in"><span>training cost</span><span>private data</span><span>years of work</span></div>
-        <div class="slit"></div>
-      </div>
-      <svg class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
-        <path class="ln draw qar" d="M628 400 H552"/><path class="ln draw qar" d="M568 388 L550 400 L568 412"/>
-        <path class="ln draw qar" d="M552 476 H626"/><path class="ln draw qar" d="M610 464 L628 476 L610 488"/>
-      </svg>
-      <div class="qa q hid">Is email #1 spam?</div>
-      <div class="qa a hid">spam 97%</div>
-    </div>
-
-    <!-- beat 1: the attacker's copy, trained on the answers -->
-    <div class="abs label attack cl hid" style="left:1380px;top:206px">the attacker's copy</div>
-    <svg class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
-      <rect class="cpd hid" x="1380" y="256" width="420" height="340" rx="4" fill="none" stroke="#E0301E" stroke-width="3" stroke-dasharray="14 10"/>
-      <rect class="ln-a draw cps" x="1380" y="256" width="420" height="340" rx="4" style="stroke-width:3"/>
-      <!-- beat 2: the copy is open, its insides are visible -->
-      <path class="ln-a draw net" style="stroke-width:2.5" d="M1460 326 L1590 306 M1460 326 L1590 386 M1460 326 L1590 466 M1460 326 L1590 546 M1460 426 L1590 306 M1460 426 L1590 386 M1460 426 L1590 466 M1460 426 L1590 546 M1460 526 L1590 306 M1460 526 L1590 386 M1460 526 L1590 466 M1460 526 L1590 546 M1590 306 L1720 376 M1590 386 L1720 376 M1590 466 L1720 376 M1590 546 L1720 376 M1590 306 L1720 476 M1590 386 L1720 476 M1590 466 L1720 476 M1590 546 L1720 476"/>
-      <circle class="nd hid" cx="1460" cy="326" r="16"/><circle class="nd hid" cx="1460" cy="426" r="16"/><circle class="nd hid" cx="1460" cy="526" r="16"/>
-      <circle class="nd hid" cx="1590" cy="306" r="16"/><circle class="nd hid" cx="1590" cy="386" r="16"/><circle class="nd hid" cx="1590" cy="466" r="16"/><circle class="nd hid" cx="1590" cy="546" r="16"/>
-      <circle class="nd hid" cx="1720" cy="376" r="16"/><circle class="nd hid" cx="1720" cy="476" r="16"/>
-    </svg>
-    <svg class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080" aria-hidden="true">
-      <path class="ln-a draw pip" d="M1110 438 H1350"/><path class="ln-a draw pip" d="M1334 425 L1352 438 L1334 451"/>
-    </svg>
-    <div class="cells" aria-hidden="true"></div>
-
-    <div class="abs b1l hid" style="left:120px;top:666px;width:820px">
-      <div class="kicker attack">Model extraction</div>
-      <div class="h" style="margin-top:24px">Distillation: training<br>a copy from the answers</div>
-    </div>
-    <div class="abs b1r hid" style="left:1020px;top:656px;width:780px">
-      <span class="flag flag-b">REAL RESULT</span>
-      <div class="num num-md attack" style="margin-top:30px">$0.07</div>
-      <div class="cap" style="margin-top:18px">650 questions, a 100% match</div>
-      <div class="label" style="margin-top:8px">a test model on a commercial cloud service, 2016</div>
-    </div>
-
-    <!-- beat 2: two consequences -->
-    <div class="abs b2l hid" style="left:120px;top:656px;width:820px">
-      <div class="h">The value walks out</div>
-      <div style="margin-top:26px"><span class="flag flag-b">REAL RESULT</span></div>
-      <div style="margin-top:18px;font:600 64px/1.06 var(--sans);letter-spacing:-.035em;color:var(--a)">under $20</div>
-      <div class="label" style="margin-top:10px">the last layer of two OpenAI models, 2024</div>
-    </div>
-    <div class="abs b2r hid" style="left:1020px;top:656px;width:780px">
-      <div class="h">A copy they can open</div>
-      <div class="cap" style="margin-top:26px">a stand-in you can open</div>
-      <div class="label" style="margin-top:10px">attack the copy, replay it on the original</div>
-    </div>
-
-    <div class="lane" aria-hidden="true"></div>
-
-    <div class="abs cite c1 hid" style="left:120px;top:990px">Tram&egrave;r, Zhang, Juels, Reiter, Ristenpart, USENIX Security 2016. Stealing Machine Learning Models via Prediction APIs (Tables 1 and 7)</div>
-    <div class="abs cite c2 hid" style="left:120px;top:990px">Carlini, Paleka, Dvijotham et al., ICML 2024. Stealing Part of a Production Language Model (OpenAI ada and babbage)</div>
-  </div>
-
-  <aside class="notes">The model itself can be stolen too. A company's model sits behind an API: question in, answer out. [click] An attacker asks thousands of questions, keeps the answers, and trains a copy that answers the same way. In 2016: 650 questions, 7 cents, on a test model on a commercial cloud service. [click] And the copy is a stand-in you can open: build the attack on it, then replay it on the real model. And in 2024 a team pulled the last layer of two OpenAI models through the API, for under 20 dollars.</aside>
 </section>
 <section class="slide" data-id="s12" data-seconds="58" data-title="One channel, two voices">
   <style>
@@ -1956,73 +1866,12 @@ body.presenting #presenter{display:block}
   <div class="s94">
     <div class="pk hid">Part 4 of 4</div>
     <h1 class="pt1 hid">Defences</h1>
-    <p class="ps hid">Guardrails, measurement and testing.</p>
+    <p class="ps hid">Measurement and testing.</p>
     <div class="tr hid"><div class="pt"><span class="pn">01</span><span class="px">Classifiers</span></div><div class="pt"><span class="pn">02</span><span class="px">Physical attacks</span></div><div class="pt"><span class="pn">03</span><span class="px">GenAI, transformers, agents</span></div><div class="pt on"><span class="pn">04</span><span class="px">Defences</span></div></div>
   </div>
   <aside class="notes">Part four: defences.</aside>
 </section>
-<section class="slide" data-id="s26" data-seconds="54" data-title="Guardrails speak text">
-  <style>
-    .s26 .ll{position:absolute;left:120px;width:180px;font:500 40px/1 var(--sans);letter-spacing:-.01em;color:var(--ink)}
-    .s26 .lane{position:absolute;left:320px;width:1260px;height:2px;background:var(--grey-2)}
-    .s26 .it{position:absolute;left:330px;width:120px;height:120px;z-index:2;border-radius:var(--r);border:2px solid var(--grey-2);background:#fff;overflow:hidden}
-    .s26 .it img{display:block;width:100%;height:100%;object-fit:cover}
-    .s26 .it svg{display:block}
-    .s26 .mdl{position:absolute;z-index:3;left:1580px;top:256px;width:220px;height:700px;border:2px solid var(--ink);border-radius:var(--r);background:#fff;
-      display:flex;align-items:center;justify-content:center;font:500 40px/1 var(--mono);color:var(--ink)}
-    .s26 .wd{position:absolute;z-index:2;white-space:nowrap}
-    .s26 .stp{position:absolute;z-index:4;transform:translateX(-50%)}
-    .s26 .pw{position:absolute;z-index:4;left:1300px}
-  </style>
-  <div class="s26">
-    <h1 class="hl hid">Guardrails speak <em class="trusted">text</em></h1>
-    <span class="flag fl hid" style="position:absolute;right:120px;top:100px">ILLUSTRATION</span>
-    <p class="sub hid" style="color:var(--ink);font-weight:500">Multimodal models need multimodal guardrails and evals.</p>
-
-    <div class="abs lanes hid" style="left:0;top:0;width:1920px;height:1080px">
-      <div class="ll" style="top:310px">text</div>
-      <div class="ll" style="top:450px">image</div>
-      <div class="ll" style="top:590px">audio</div>
-      <div class="ll" style="top:730px">video</div>
-      <div class="ll" style="top:870px">3D</div>
-      <div class="lane" style="top:329px"></div>
-      <div class="lane" style="top:469px"></div>
-      <div class="lane" style="top:609px"></div>
-      <div class="lane" style="top:749px"></div>
-      <div class="lane" style="top:889px"></div>
-
-      <!-- the one filter line -->
-      <div class="abs label" style="left:1124px;top:208px;color:var(--ink)">guardrail</div>
-      <svg class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080">
-        <line x1="1100" y1="256" x2="1100" y2="400" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/>
-        <line class="gb" x1="1100" y1="256" x2="1100" y2="400" stroke="var(--b)" stroke-width="12" stroke-linecap="round" opacity="0"/>
-        <line class="gr" x1="1100" y1="400" x2="1100" y2="956" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/>
-        <line class="gd" x1="1100" y1="416" x2="1100" y2="956" stroke="var(--grey-2)" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 26" opacity="0"/>
-      </svg>
-
-      <div class="mdl">model</div>
-
-      <!-- text lane: caught both ways, inbound above the lane line, outbound below -->
-      <span class="chip attack wd a0 hid" style="left:330px;top:267px;font-size:32px">ignore previous instructions</span>
-      <span class="chip attack wd u0 hid" style="left:1240px;top:341px;font-size:30px">evil.site/?q=key</span>
-      <div class="stp cw hid" style="left:1100px;top:264px"><span class="pill empty">CAUGHT</span></div>
-      <div class="stp cu hid" style="left:1100px;top:336px"><span class="pill empty">CAUGHT</span></div>
-
-      <!-- image, audio, video, 3D: straight through -->
-      <div class="it i0" style="top:410px"><img src="assets/clean/pill_adv.png" alt="tablet photo with faint noise"></div>
-      <div class="it i1" style="top:550px"><svg width="116" height="116" viewBox="0 0 64 64"><path d="M8 32 H14 L18 20 L23 44 L28 14 L33 50 L38 22 L43 40 L47 28 L50 32 H56" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
-      <div class="it i2" style="top:690px"><svg width="116" height="116" viewBox="0 0 64 64" fill="none" stroke="var(--ink)" stroke-width="2.4"><rect x="10" y="14" width="44" height="36" rx="3"/><path d="M10 22 H54 M10 42 H54 M18 14 V22 M28 14 V22 M38 14 V22 M48 14 V22 M18 42 V50 M28 42 V50 M38 42 V50 M48 42 V50"/></svg></div>
-      <div class="it i3" style="top:830px"><svg width="116" height="116" viewBox="0 0 64 64" fill="var(--ink)"><circle cx="16" cy="40" r="2.4"/><circle cx="22" cy="30" r="2.4"/><circle cx="28" cy="44" r="2.4"/><circle cx="32" cy="22" r="2.4"/><circle cx="36" cy="36" r="2.4"/><circle cx="42" cy="28" r="2.4"/><circle cx="46" cy="44" r="2.4"/><circle cx="50" cy="34" r="2.4"/><circle cx="26" cy="20" r="2.4"/><circle cx="40" cy="48" r="2.4"/><circle cx="20" cy="48" r="2.4"/></svg></div>
-      <div class="pw p0 hid" style="top:441px"><span class="pill empty">MISSED</span></div>
-      <div class="pw p1 hid" style="top:581px"><span class="pill empty">MISSED</span></div>
-      <div class="pw p2 hid" style="top:721px"><span class="pill empty">MISSED</span></div>
-      <div class="pw p3 hid" style="top:861px"><span class="pill empty">MISSED</span></div>
-    </div>
-  </div>
-
-  <aside class="notes">So how do we defend? The first thing everyone reaches for is guardrails: filters on what goes into the model and what comes out. [click] They catch ignore your previous instructions. [click] They catch a strange link on the way out. Keep them. [click] But most guardrails today read text. There is no bad word to block in a tablet photo with faint noise, [click] and to the image, audio, video and 3D attacks from today, they are close to blind. Multimodal models need multimodal guardrails, and multimodal evals to test them.</aside>
-</section>
-<section class="slide" data-id="s25" data-turn data-seconds="50" data-title="You cannot fix what you do not measure">
+<section class="slide" data-id="s25" data-turn data-seconds="61" data-title="You cannot fix what you do not measure">
   <style>
     .s25 .ck{left:120px;top:236px;width:1680px;height:708px;padding:0}
     .s25 .ckt{position:absolute;left:64px;top:38px;font-size:28px}
@@ -2062,9 +1911,9 @@ body.presenting #presenter{display:block}
     <div class="ledger chp hid c2" style="left:645px;top:504px">NOT TESTED <b>injection</b></div>
   </div>
 
-  <aside class="notes">Guardrails are a layer. What is missing is measurement. Three times today I said: nobody tested for it. These attacks worked not because they were clever, [click] but because nobody was measuring. [click] Show of hands: whose team would block a release if accuracy dropped? [click] Keep it up if it would also block one for a failed prompt injection test. [click] We gate on accuracy, latency and cost. [click] Robustness, safety and privacy need the same red light.</aside>
+  <aside class="notes">So how do we defend? Guardrails filter what goes in and out. Keep them, but most of them read text, and they are close to blind to the image, audio and 3D attacks you saw today. What is really missing is measurement. Three times today I said: nobody tested for it. [click] Nobody was measuring. [click] Show of hands: whose team would block a release if accuracy dropped? [click] Keep it up if it would also block one for a failed prompt injection test. [click] We gate on accuracy, latency and cost. [click] Robustness, safety and privacy need the same red light.</aside>
 </section>
-<section class="slide" data-id="s27" data-seconds="58" data-title="Turn every attack into a test">
+<section class="slide" data-id="s27" data-seconds="57" data-title="Turn every attack into a test">
   <style>
     .s27 .tile{top:232px;width:396px;height:604px;padding:0}
     .s27 .tt{position:absolute;left:32px;top:30px;font:600 42px/1 var(--sans);letter-spacing:-.02em;color:var(--ink)}
@@ -2153,9 +2002,9 @@ body.presenting #presenter{display:block}
     <div class="abs cite cr hid" style="left:120px;top:984px">Tablet: MVTec AD. Portrait: Carlini et al., 2023. 6 and 18 / 18: my experiments (Gemini Decision 1, TypeSafe Jev).</div>
   </div>
 
-  <aside class="notes">So turn every attack from today into a test. [click] Robustness: give a simulated attacker a budget of questions and count how many it takes to flip your model. Six for my tablet. Watch borderline decisions first. [click] Transfer: replay attacks built on a stand-in model. My rewritten reviews fooled both decision models, eighteen out of eighteen. [click] Privacy: try to pull your training data back out. [click] Safety and injection: a fixed set of risky requests, and booby traps like a hidden CV block or a bio asking for a haiku. Run them before every release, next to accuracy.</aside>
+  <aside class="notes">So turn every attack from today into a test. [click] Robustness: give a simulated attacker a budget of questions and count how many it takes to flip your model. Six for my tablet. Watch borderline decisions first. [click] Transfer: replay attacks built on one model against another. My rewritten reviews fooled both decision models, eighteen out of eighteen. [click] Privacy: try to pull your training data back out. [click] Safety and injection: risky requests, and booby traps like a hidden CV block or a bio asking for a haiku. Run them before every release, next to accuracy.</aside>
 </section>
-<section class="slide" data-id="s29" data-seconds="62" data-title="Measure it before someone else does">
+<section class="slide" data-id="s29" data-seconds="42" data-title="Measure it before someone else does">
   <style>
     .s29 .tile{position:absolute;top:392px;width:480px;height:360px;overflow:hidden;background:#fff;transform-origin:0 0}
     .s29 .tile.t2::after{content:'';position:absolute;inset:0;border:2px solid var(--K-line);pointer-events:none}
@@ -2229,7 +2078,7 @@ body.presenting #presenter{display:block}
     </div>
   </div>
 
-  <aside class="notes">Back to the parcel. [click] Since 2013 it is the same idea: change what the model receives, a few pixels, two words, a hidden line, and you control what it decides. New AI does not close these holes. It reopens them, with more power attached. [click] So when our parcel comes back, sticker and all, [click] this time a test catches it before the model ships. [click] Your system might be brittle, and you might not know. Someone else will find out. Test it first. [click] Thank you. And my trap is still in my bio: if your bot sends me a haiku, I will know.</aside>
+  <aside class="notes">Back to the parcel. Since 2013 it is the same idea: change what the model receives, and you control what it decides. This time a test catches it before the model ships. [click] Your system might be brittle, and you might not know. Someone else will find out. Test it first. [click] Thank you. And my trap is still in my bio: if your bot sends me a haiku, I will know.</aside>
 </section>
 <div id="pageno"></div><div id="progress"></div>
 </div>
@@ -5953,6 +5802,9 @@ Deck.register('s29', {
   (function () { const sp = Deck.specs.s09b; if (!sp || !sp.beats) return; const en = sp.enter, b0 = sp.beats[0];
     sp.enter = async (c) => { c.qa('.milbox, .intro').forEach(e => { e.style.display = 'none'; }); if (en) await en(c); if (b0) await b0(c); };
     sp.beats = []; })();
+  fold('s20', [['!0', 1], [2], [3], [4]]);
+  fold('s10a', [[0, 1], [2, 3], ['!4', 5]]);
+  fold('s29', [['!0', 1, 2], [3], [4]]);
   fold('s14', [['!0', 1, 2]]);
   fold('s15', [['!0', '!1', 2, 3, 4]]);
   fold('s17', [[0, 1, 2], [3]]);
