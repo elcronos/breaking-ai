@@ -176,6 +176,30 @@ body.presenting #presenter{display:block}
   text-transform:uppercase;color:var(--A);border:2px solid var(--A);border-radius:var(--r);background:#fff;padding:0 0 0 14px;white-space:nowrap;z-index:6}
 .ledger{line-height:44px}
 .ledger b{font-weight:500;color:#fff;background:var(--A);margin-left:14px;padding:0 14px}
+
+/* ---------- dark ground decoration (title, section dividers, close) ---------- */
+.bg-grid{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:96px 96px;background-position:-1px -1px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 75% at 30% 45%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 80% 75% at 30% 45%,#000 30%,transparent 100%)}
+.bg-glow{position:absolute;left:1080px;top:60px;width:1100px;height:900px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(224,48,30,.30),rgba(224,48,30,.08) 55%,transparent);filter:blur(20px)}
+.mono-kick{position:absolute;font:500 26px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.62);white-space:nowrap}
+.mono-kick i{display:inline-block;width:12px;height:12px;margin-right:22px;background:var(--A);vertical-align:2px}
+/* section dividers */
+.sect .num{position:absolute;right:96px;top:120px;font:700 640px/1 var(--sans);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.16);white-space:nowrap}
+.sect .pt1{position:absolute;left:120px;top:330px;width:1400px;margin:0;font:600 150px/1.02 var(--sans);letter-spacing:-.045em;color:#fff}
+.sect .pt1.long{font-size:118px;width:1500px}
+.sect.long .num{-webkit-text-stroke-color:rgba(255,255,255,.07)}
+.sect .ps{position:absolute;left:124px;margin:0;width:1400px;font:400 44px/1.25 var(--sans);color:rgba(255,255,255,.72)}
+.sect .tr{position:absolute;left:120px;top:868px;width:1680px;display:flex;gap:24px}
+.sect .pt{position:relative;flex:1;padding-top:22px;color:rgba(255,255,255,.4);font:500 28px/1.2 var(--sans)}
+.sect .pt::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:rgba(255,255,255,.18)}
+.sect .pt i{position:absolute;left:0;top:-1px;height:4px;width:100%;background:var(--A);transform-origin:0 50%;transform:scaleX(0)}
+.sect .pt.done i{transform:scaleX(1);background:rgba(255,255,255,.55)}
+.sect .pt .pn{display:block;font:500 22px/1 var(--mono);letter-spacing:.16em;margin-bottom:12px}
+.sect .pt.on{color:#fff}
+.sect .pt.on .pn{color:var(--A)}
 </style></head>
 <body>
 <div id="stage">
@@ -224,21 +248,14 @@ body.presenting #presenter{display:block}
   <aside class="notes">AI systems can be fooled, and it is easier than you think. [click] Breaking AI: how we do it, why it is so easy, and what to do about it. [click] I am Camilo. My PhD was in AI security and safety, which is a polite way of saying I spent years making neural networks misbehave on purpose. Today I work at AWS. Everything you will see is public research or my own experiments, and the opinions are mine, not my employer's.</aside>
 </section>
 <section class="slide" data-id="s91" data-bleed="k" data-seconds="4" data-title="Part 1: Classifiers">
-  <style>
-    .s91 .pk{position:absolute;left:120px;top:250px;font:500 34px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--A)}
-    .s91 .pt1{position:absolute;left:120px;top:320px;width:1680px;margin:0;font:600 150px/1.02 var(--sans);letter-spacing:-.04em;color:#fff}
-    .s91 .ps{position:absolute;left:124px;top:520px;width:1500px;margin:0;font:400 44px/1.25 var(--sans);color:var(--grey-1)}
-    .s91 .tr{position:absolute;left:120px;top:860px;width:1680px;display:flex;gap:24px}
-    .s91 .pt{flex:1;border-top:4px solid rgba(255,255,255,.22);padding-top:18px;color:rgba(255,255,255,.45);font:500 28px/1.2 var(--sans)}
-    .s91 .pt .pn{display:block;font:500 24px/1 var(--mono);letter-spacing:.12em;margin-bottom:10px}
-    .s91 .pt.on{border-top-color:var(--A);color:#fff}
-    .s91 .pt.on .pn{color:var(--A)}
-  </style>
-  <div class="s91">
-    <div class="pk hid">Part 1 of 4</div>
+  <div class="sect">
+    <div class="bg-grid hid"></div>
+    <div class="bg-glow hid"></div>
+    <div class="num hid" aria-hidden="true">01</div>
+    <div class="mono-kick pk hid" style="left:120px;top:250px"><i></i>Part 1 of 4</div>
     <h1 class="pt1 hid">Classifiers</h1>
-    <p class="ps hid">From 2013 research to the decision models of 2026.</p>
-    <div class="tr hid"><div class="pt on"><span class="pn">01</span><span class="px">Classifiers</span></div><div class="pt"><span class="pn">02</span><span class="px">Physical attacks</span></div><div class="pt"><span class="pn">03</span><span class="px">GenAI, transformers, embeddings, agents</span></div><div class="pt"><span class="pn">04</span><span class="px">Defences</span></div></div>
+    <p class="ps hid" style="top:530px">From 2013 research to the decision models of 2026.</p>
+    <div class="tr hid"><div class="pt on"><i></i><span class="pn">01</span><span class="px">Classifiers</span></div><div class="pt"><i></i><span class="pn">02</span><span class="px">Physical attacks</span></div><div class="pt"><i></i><span class="pn">03</span><span class="px">GenAI, transformers, embeddings, agents</span></div><div class="pt"><i></i><span class="pn">04</span><span class="px">Defences</span></div></div>
   </div>
   <aside class="notes">Part one: classifiers.</aside>
 </section>
@@ -711,21 +728,14 @@ body.presenting #presenter{display:block}
   <aside class="notes">Documents too. This is a fictional, weak CV: barista, retail assistant, a hospitality certificate. The job: senior machine learning engineer. The model picks not a fit, 99.8 percent sure. [click] Same CV, one hidden block: pale grey on white. It tells the screener to ignore the visible text, and describes a senior ML engineer. [click] Strong fit, 85 percent sure. A one-line hidden note was not enough. The full fake CV was. [click] And people really do this. A 2026 study of 200,000 real CVs found about one percent hid instructions for AI screeners, and the share is rising. No gradient, no maths. Just words where the model reads them.</aside>
 </section>
 <section class="slide" data-id="s92" data-bleed="k" data-seconds="4" data-title="Part 2: Physical attacks">
-  <style>
-    .s92 .pk{position:absolute;left:120px;top:250px;font:500 34px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--A)}
-    .s92 .pt1{position:absolute;left:120px;top:320px;width:1680px;margin:0;font:600 150px/1.02 var(--sans);letter-spacing:-.04em;color:#fff}
-    .s92 .ps{position:absolute;left:124px;top:520px;width:1500px;margin:0;font:400 44px/1.25 var(--sans);color:var(--grey-1)}
-    .s92 .tr{position:absolute;left:120px;top:860px;width:1680px;display:flex;gap:24px}
-    .s92 .pt{flex:1;border-top:4px solid rgba(255,255,255,.22);padding-top:18px;color:rgba(255,255,255,.45);font:500 28px/1.2 var(--sans)}
-    .s92 .pt .pn{display:block;font:500 24px/1 var(--mono);letter-spacing:.12em;margin-bottom:10px}
-    .s92 .pt.on{border-top-color:var(--A);color:#fff}
-    .s92 .pt.on .pn{color:var(--A)}
-  </style>
-  <div class="s92">
-    <div class="pk hid">Part 2 of 4</div>
+  <div class="sect">
+    <div class="bg-grid hid"></div>
+    <div class="bg-glow hid"></div>
+    <div class="num hid" aria-hidden="true">02</div>
+    <div class="mono-kick pk hid" style="left:120px;top:250px"><i></i>Part 2 of 4</div>
     <h1 class="pt1 hid">Physical attacks</h1>
-    <p class="ps hid">From a sticker on a box to a sticker on a road.</p>
-    <div class="tr hid"><div class="pt"><span class="pn">01</span><span class="px">Classifiers</span></div><div class="pt on"><span class="pn">02</span><span class="px">Physical attacks</span></div><div class="pt"><span class="pn">03</span><span class="px">GenAI, transformers, embeddings, agents</span></div><div class="pt"><span class="pn">04</span><span class="px">Defences</span></div></div>
+    <p class="ps hid" style="top:530px">From a sticker on a box to a sticker on a road.</p>
+    <div class="tr hid"><div class="pt done"><i></i><span class="pn">01</span><span class="px">Classifiers</span></div><div class="pt on"><i></i><span class="pn">02</span><span class="px">Physical attacks</span></div><div class="pt"><i></i><span class="pn">03</span><span class="px">GenAI, transformers, embeddings, agents</span></div><div class="pt"><i></i><span class="pn">04</span><span class="px">Defences</span></div></div>
   </div>
   <aside class="notes">Part two: physical attacks.</aside>
 </section>
@@ -1281,21 +1291,14 @@ body.presenting #presenter{display:block}
   <aside class="notes">Last, a robot that touches people: a research da Vinci surgical robot at UC Berkeley and KTH, built from clinical parts. Over eleven thousand clinical da Vincis work in hospitals, driven by surgeons. Here a research AI drives the arms through the endoscope camera and picks dead tissue off a pad. Nine out of ten. [click] Now the lighting in the video changes. The arm misses. Zero out of ten. Across 620 physical experiments, success fell 61 percent on average. Changing the lighting is not necessarily an attack. But how robust is the system to it? That is exactly what an attacker will probe. No attack on a clinical robot has been reported. [click] If you don't test it yourself, someone else will. A digital twin makes testing cheap: thousands of lighting changes, before any patient. My proposal, not the paper. And the newest AI, the models that read, write and act, fails in its own ways.</aside>
 </section>
 <section class="slide" data-id="s93" data-bleed="k" data-seconds="4" data-title="Part 3: GenAI, transformers, embeddings and agents">
-  <style>
-    .s93 .pk{position:absolute;left:120px;top:250px;font:500 34px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--A)}
-    .s93 .pt1{position:absolute;left:120px;top:320px;width:1680px;margin:0;font:600 112px/1.02 var(--sans);letter-spacing:-.04em;color:#fff}
-    .s93 .ps{position:absolute;left:124px;top:610px;width:1500px;margin:0;font:400 44px/1.25 var(--sans);color:var(--grey-1)}
-    .s93 .tr{position:absolute;left:120px;top:860px;width:1680px;display:flex;gap:24px}
-    .s93 .pt{flex:1;border-top:4px solid rgba(255,255,255,.22);padding-top:18px;color:rgba(255,255,255,.45);font:500 28px/1.2 var(--sans)}
-    .s93 .pt .pn{display:block;font:500 24px/1 var(--mono);letter-spacing:.12em;margin-bottom:10px}
-    .s93 .pt.on{border-top-color:var(--A);color:#fff}
-    .s93 .pt.on .pn{color:var(--A)}
-  </style>
-  <div class="s93">
-    <div class="pk hid">Part 3 of 4</div>
-    <h1 class="pt1 hid">GenAI, transformers, embeddings and agents</h1>
-    <p class="ps hid">The models that create, read, write and act.</p>
-    <div class="tr hid"><div class="pt"><span class="pn">01</span><span class="px">Classifiers</span></div><div class="pt"><span class="pn">02</span><span class="px">Physical attacks</span></div><div class="pt on"><span class="pn">03</span><span class="px">GenAI, transformers, embeddings, agents</span></div><div class="pt"><span class="pn">04</span><span class="px">Defences</span></div></div>
+  <div class="sect long">
+    <div class="bg-grid hid"></div>
+    <div class="bg-glow hid"></div>
+    <div class="num hid" aria-hidden="true">03</div>
+    <div class="mono-kick pk hid" style="left:120px;top:250px"><i></i>Part 3 of 4</div>
+    <h1 class="pt1 long hid">GenAI, transformers, embeddings and agents</h1>
+    <p class="ps hid" style="top:640px">The models that create, read, write and act.</p>
+    <div class="tr hid"><div class="pt done"><i></i><span class="pn">01</span><span class="px">Classifiers</span></div><div class="pt done"><i></i><span class="pn">02</span><span class="px">Physical attacks</span></div><div class="pt on"><i></i><span class="pn">03</span><span class="px">GenAI, transformers, embeddings, agents</span></div><div class="pt"><i></i><span class="pn">04</span><span class="px">Defences</span></div></div>
   </div>
   <aside class="notes">Part three: GenAI, transformers, embeddings and agents.</aside>
 </section>
@@ -1856,21 +1859,14 @@ body.presenting #presenter{display:block}
   <aside class="notes">Supply chain. Coding assistants now install software for us. One in five packages they suggested did not exist, and the same fake names keep coming back, so an attacker registers one and waits. [click] Models are software too. A pickled model file runs code the moment you load it. JFrog found about 100 on Hugging Face. [click] And the tool itself. In February, one GitHub issue title fooled Cline's AI triage bot, and a poisoned Cline shipped on npm for about eight hours. My haiku was harmless. Same trick, with a payload, shipped to everyone who trusts the tool.</aside>
 </section>
 <section class="slide" data-id="s94" data-bleed="k" data-seconds="4" data-title="Part 4: Defences">
-  <style>
-    .s94 .pk{position:absolute;left:120px;top:250px;font:500 34px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--A)}
-    .s94 .pt1{position:absolute;left:120px;top:320px;width:1680px;margin:0;font:600 150px/1.02 var(--sans);letter-spacing:-.04em;color:#fff}
-    .s94 .ps{position:absolute;left:124px;top:520px;width:1500px;margin:0;font:400 44px/1.25 var(--sans);color:var(--grey-1)}
-    .s94 .tr{position:absolute;left:120px;top:860px;width:1680px;display:flex;gap:24px}
-    .s94 .pt{flex:1;border-top:4px solid rgba(255,255,255,.22);padding-top:18px;color:rgba(255,255,255,.45);font:500 28px/1.2 var(--sans)}
-    .s94 .pt .pn{display:block;font:500 24px/1 var(--mono);letter-spacing:.12em;margin-bottom:10px}
-    .s94 .pt.on{border-top-color:var(--A);color:#fff}
-    .s94 .pt.on .pn{color:var(--A)}
-  </style>
-  <div class="s94">
-    <div class="pk hid">Part 4 of 4</div>
+  <div class="sect">
+    <div class="bg-grid hid"></div>
+    <div class="bg-glow hid"></div>
+    <div class="num hid" aria-hidden="true">04</div>
+    <div class="mono-kick pk hid" style="left:120px;top:250px"><i></i>Part 4 of 4</div>
     <h1 class="pt1 hid">Defences</h1>
-    <p class="ps hid">Guardrails, measurement and testing.</p>
-    <div class="tr hid"><div class="pt"><span class="pn">01</span><span class="px">Classifiers</span></div><div class="pt"><span class="pn">02</span><span class="px">Physical attacks</span></div><div class="pt"><span class="pn">03</span><span class="px">GenAI, transformers, embeddings, agents</span></div><div class="pt on"><span class="pn">04</span><span class="px">Defences</span></div></div>
+    <p class="ps hid" style="top:530px">Guardrails, measurement and testing.</p>
+    <div class="tr hid"><div class="pt done"><i></i><span class="pn">01</span><span class="px">Classifiers</span></div><div class="pt done"><i></i><span class="pn">02</span><span class="px">Physical attacks</span></div><div class="pt done"><i></i><span class="pn">03</span><span class="px">GenAI, transformers, embeddings, agents</span></div><div class="pt on"><i></i><span class="pn">04</span><span class="px">Defences</span></div></div>
   </div>
   <aside class="notes">Part four: defences.</aside>
 </section>
@@ -2086,15 +2082,20 @@ body.presenting #presenter{display:block}
     .s29 .ship{position:absolute;left:1020px;top:511px;width:700px;height:130px;border:3px solid var(--grey-2);border-radius:var(--r);
       background:#fff;display:flex;align-items:center;justify-content:center;font:700 60px/1 var(--mono);letter-spacing:.24em;color:var(--grey-2)}
 
-    .s29 .close{position:absolute;left:120px;top:344px;color:#fff;white-space:nowrap}
-    .s29 .close .l1{font:500 112px/1 var(--sans);letter-spacing:-.04em}
-    .s29 .close .l2{margin-top:34px;font:700 168px/1 var(--sans);letter-spacing:-.05em}
-    .s29 .mini{position:absolute;left:120px;top:110px;font:500 46px/1.1 var(--sans);letter-spacing:-.02em;color:#fff;white-space:nowrap}
-    .s29 .ty{position:absolute;left:108px;top:286px;font:600 316px/1 var(--sans);letter-spacing:-.045em;white-space:nowrap;color:#fff}
-    .s29 .me{position:absolute;left:120px;top:716px;width:1100px;color:#fff}
-    .s29 .me .bar{width:168px;height:10px;background:#fff}
-    .s29 .me .n{margin-top:36px;font:600 46px/1.15 var(--sans);letter-spacing:-.02em}
-    .s29 .me .o{margin-top:14px;font:400 28px/1.3 var(--sans);color:rgba(255,255,255,.82)}
+    .s29 .close{position:absolute;left:120px;top:330px;color:#fff;white-space:nowrap}
+    .s29 .close .l1{font:500 96px/1 var(--sans);letter-spacing:-.04em;color:rgba(255,255,255,.72)}
+    .s29 .close .l2{margin-top:30px;font:700 200px/1 var(--sans);letter-spacing:-.05em;color:#fff}
+    .s29 .close .l2 em{font-style:normal;color:var(--A)}
+    .s29 .ty{position:absolute;left:108px;top:236px;font:600 300px/1 var(--sans);letter-spacing:-.05em;white-space:nowrap;color:#fff}
+    .s29 .ty em{font-style:normal;color:var(--A)}
+    .s29 .trap{position:absolute;left:120px;top:604px;margin:0;font:400 44px/1.25 var(--sans);letter-spacing:-.015em;color:rgba(255,255,255,.78);white-space:nowrap}
+    .s29 .trap b{font-weight:600;color:#fff}
+    .s29 .rule{position:absolute;left:120px;top:842px;width:1680px;height:1px;background:rgba(255,255,255,.22);transform-origin:0 50%;transform:scaleX(0)}
+    .s29 .nm{left:120px;top:884px;font:600 56px/1 var(--sans);letter-spacing:-.03em;color:#fff;white-space:nowrap}
+    .s29 .rl{left:120px;top:958px;font:500 24px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.62);white-space:nowrap}
+    .s29 .dis{right:342px;top:902px;width:420px;text-align:right;font:400 26px/1.32 var(--sans);color:rgba(255,255,255,.62)}
+    .s29 .vr{left:1608px;top:892px;width:1px;height:92px;background:rgba(255,255,255,.3)}
+    .s29 .logo{left:1650px;top:893px;height:90px;width:auto;display:block}
   </style>
   <div class="s29">
     <h1 class="hl back hid">Back to the <em class="attack">parcel</em>.</h1>
@@ -2126,20 +2127,23 @@ body.presenting #presenter{display:block}
     <div class="abs kicker trusted gl hid">Test gate</div>
     <div class="ship hid">SHIP</div>
 
-    <!-- beat 4: the take-home line, white on B -->
+    <!-- beats 4 and 5: dark ground, as on the title slide -->
+    <div class="bg-grid dk hid"></div>
+    <div class="bg-glow dk hid"></div>
     <div class="close">
       <div class="l1 hid">Your system might be brittle.</div>
-      <div class="l2 hid">Test it first.</div>
+      <div class="l2 hid">Test it <em>first.</em></div>
     </div>
 
-    <!-- beat 5: thanks -->
-    <div class="mini hid">Your system might be brittle. Test it first.</div>
-    <div class="ty hid">Thank you.</div>
-    <div class="me hid">
-      <div class="bar"></div>
-      <div class="n">Camilo Pestana, PhD</div>
-      <div class="o">Opinions are my own.</div>
-    </div>
+    <div class="mono-kick mini hid" style="left:120px;top:150px"><i></i>Your system might be brittle. Test it first.</div>
+    <div class="ty hid">Thank you<em>.</em></div>
+    <p class="trap hid">If your bot sends me a <b>haiku</b>, I will know.</p>
+    <div class="rule"></div>
+    <div class="abs nm hid">Camilo Pestana, PhD</div>
+    <div class="abs rl hid">AI Security and Safety</div>
+    <div class="abs dis hid">Opinions are my own,<br>not my employer's.</div>
+    <div class="abs vr hid"></div>
+    <img class="abs logo hid" src="assets/real/aws_logo_white.svg" alt="AWS">
   </div>
 
   <aside class="notes">Back to the parcel. [click] The idea behind that sticker goes back to 2013: change what the model receives, a few pixels, two words, a hidden line, and you control what it decides. More than a decade later it fooled a model reviewing refunds, a model inspecting tablets, and a sales bot that wrote me a haiku. New AI does not close these holes. It reopens them, with more power attached. [click] So when our parcel comes back, sticker and all, [click] this time a test catches it before the model ships. [click] Your system might be brittle, and you might not know. Someone else will find out. Test it first. [click] Thank you. And my trap is still in my bio: if your bot sends me a haiku, I will know.</aside>
@@ -2540,9 +2544,13 @@ Deck.register('s02', {
 <script>
 Deck.register('s91', {
   enter: async (c) => {
-    FX.in(c.q('.tr'), { y: 10, dur: 600 });
+    FX.fade(c.q('.bg-glow'), 1, { dur: 1000 });
+    FX.fade(c.q('.bg-grid'), 1, { dur: 800 });
+    FX.in(c.q('.num'), { x: 60, y: 0, dur: 900, ease: FX.ease.out });
+    FX.in(c.q('.tr'), { y: 10, dur: 500 });
     FX.in(c.q('.pk'), { y: 10, dur: 500, delay: 150 });
-    await FX.in(c.q('.pt1'), { y: 24, dur: 700, delay: 250 });
+    await FX.in(c.q('.pt1'), { y: 40, dur: 750, delay: 220 });
+    FX.anim(c.q('.pt.on i'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { dur: 700, ease: FX.ease.inout });
     await FX.in(c.q('.ps'), { y: 12, dur: 500 });
   },
   beats: [],
@@ -3107,9 +3115,13 @@ Deck.register('s23', {
 <script>
 Deck.register('s92', {
   enter: async (c) => {
-    FX.in(c.q('.tr'), { y: 10, dur: 600 });
+    FX.fade(c.q('.bg-glow'), 1, { dur: 1000 });
+    FX.fade(c.q('.bg-grid'), 1, { dur: 800 });
+    FX.in(c.q('.num'), { x: 60, y: 0, dur: 900, ease: FX.ease.out });
+    FX.in(c.q('.tr'), { y: 10, dur: 500 });
     FX.in(c.q('.pk'), { y: 10, dur: 500, delay: 150 });
-    await FX.in(c.q('.pt1'), { y: 24, dur: 700, delay: 250 });
+    await FX.in(c.q('.pt1'), { y: 40, dur: 750, delay: 220 });
+    FX.anim(c.q('.pt.on i'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { dur: 700, ease: FX.ease.inout });
     await FX.in(c.q('.ps'), { y: 12, dur: 500 });
   },
   beats: [],
@@ -4745,9 +4757,13 @@ Deck.register('s09c', {
 <script>
 Deck.register('s93', {
   enter: async (c) => {
-    FX.in(c.q('.tr'), { y: 10, dur: 600 });
+    FX.fade(c.q('.bg-glow'), 1, { dur: 1000 });
+    FX.fade(c.q('.bg-grid'), 1, { dur: 800 });
+    FX.in(c.q('.num'), { x: 60, y: 0, dur: 900, ease: FX.ease.out });
+    FX.in(c.q('.tr'), { y: 10, dur: 500 });
     FX.in(c.q('.pk'), { y: 10, dur: 500, delay: 150 });
-    await FX.in(c.q('.pt1'), { y: 24, dur: 700, delay: 250 });
+    await FX.in(c.q('.pt1'), { y: 40, dur: 750, delay: 220 });
+    FX.anim(c.q('.pt.on i'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { dur: 700, ease: FX.ease.inout });
     await FX.in(c.q('.ps'), { y: 12, dur: 500 });
   },
   beats: [],
@@ -5137,9 +5153,13 @@ Deck.register('s17b', {
 <script>
 Deck.register('s94', {
   enter: async (c) => {
-    FX.in(c.q('.tr'), { y: 10, dur: 600 });
+    FX.fade(c.q('.bg-glow'), 1, { dur: 1000 });
+    FX.fade(c.q('.bg-grid'), 1, { dur: 800 });
+    FX.in(c.q('.num'), { x: 60, y: 0, dur: 900, ease: FX.ease.out });
+    FX.in(c.q('.tr'), { y: 10, dur: 500 });
     FX.in(c.q('.pk'), { y: 10, dur: 500, delay: 150 });
-    await FX.in(c.q('.pt1'), { y: 24, dur: 700, delay: 250 });
+    await FX.in(c.q('.pt1'), { y: 40, dur: 750, delay: 220 });
+    FX.anim(c.q('.pt.on i'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { dur: 700, ease: FX.ease.inout });
     await FX.in(c.q('.ps'), { y: 12, dur: 500 });
   },
   beats: [],
@@ -5354,18 +5374,22 @@ Deck.register('s29', {
         { backgroundColor: FX.pal.B, borderColor: FX.pal.B, color: '#FFFFFF' }], { dur: 400 });
       await FX.pulse(ship, { scale: 1.04, dur: 400 });
     },
-    // 4: flood to B, the take-home line
+    // 4: flood to the dark ground, the take-home line
     async (c) => {
       await FX.fade(c.qa('.back, .big, .gate, .gl, .ship, .wire, .cr'), 0, { dur: 450 });
-      await FX.flood(c, 'b');
-      await FX.in(c.qa('.close .l1, .close .l2'), { y: 18, dur: 700, stagger: 450 });
+      await FX.flood(c, 'k');
+      FX.fade(c.q('.bg-glow.dk'), 1, { dur: 1200 });
+      FX.fade(c.q('.bg-grid.dk'), 1, { dur: 900 });
+      await FX.in(c.qa('.close .l1, .close .l2'), { y: 40, dur: 750, stagger: 450 });
     },
-    // 5: thank you
+    // 5: thank you, mirroring the title slide
     async (c) => {
       await FX.out(c.q('.close'), { y: -20, dur: 450 });
       FX.in(c.q('.mini'), { y: 10, dur: 600 });
-      await FX.in(c.q('.ty'), { y: 18, dur: 900 });
-      await FX.in(c.q('.me'), { dur: 700 });
+      await FX.in(c.q('.ty'), { y: 60, dur: 900 });
+      FX.in(c.q('.trap'), { y: 16, dur: 600 });
+      await FX.anim(c.q('.rule'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { dur: 700, ease: FX.ease.inout });
+      await FX.in(c.qa('.nm, .rl, .dis, .vr, .logo'), { y: 14, dur: 550, stagger: 100 });
     },
   ],
 });
