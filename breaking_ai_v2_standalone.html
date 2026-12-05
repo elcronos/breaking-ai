@@ -211,8 +211,6 @@ body.presenting #presenter{display:block}
       -webkit-mask-image:radial-gradient(ellipse 80% 75% at 30% 45%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 80% 75% at 30% 45%,#000 30%,transparent 100%)}
     .s02 .glow{position:absolute;left:1080px;top:60px;width:1100px;height:900px;border-radius:50%;
       background:radial-gradient(closest-side,rgba(224,48,30,.30),rgba(224,48,30,.08) 55%,transparent);filter:blur(20px)}
-    .s02 .kick{left:120px;top:150px;font:500 26px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.62);white-space:nowrap}
-    .s02 .kick i{display:inline-block;width:12px;height:12px;margin-right:22px;background:var(--A);vertical-align:2px;font-style:normal}
     .s02 .word{left:108px;top:226px;margin:0;font:600 300px/1 var(--sans);letter-spacing:-.05em;white-space:nowrap;color:#fff}
     .s02 .word .w1,.s02 .word .ai{display:inline-block;clip-path:inset(-10% -10% -30% -10%)}
     .s02 .word .ai{position:relative;color:var(--A);margin-left:.18em}
@@ -231,7 +229,6 @@ body.presenting #presenter{display:block}
   <div class="s02">
     <div class="grid hid"></div>
     <div class="glow hid"></div>
-    <div class="abs kick hid"><i></i>Adversarial AI, 2013 to today</div>
     <h1 class="abs word"><span class="w1 hid">Breaking</span><span class="ai hid"><span class="l b">AI</span><span class="l t" aria-hidden="true">AI</span></span></h1>
     <div class="cut"></div>
     <p class="abs tag hid">How we fool it, why it is <b>so easy</b>, and what to do about it.</p>
@@ -2511,7 +2508,7 @@ Deck.register('s02', {
   enter: async (c) => {
     FX.fade(c.q('.glow'), 1, { dur: 1600 });
     FX.fade(c.q('.grid'), 1, { dur: 1200, delay: 200 });
-    await FX.in(c.q('.kick'), { y: 10, dur: 700, delay: 500 });
+    await FX.wait(900);
   },
   beats: [
     // 1: the title rises, then the AI cracks along a cut line
