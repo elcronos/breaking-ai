@@ -1,6 +1,6 @@
 # Breaking AI
 
-A 25-minute talk on adversarial attacks against AI systems: their origin in 2013, attacks across every modality (text, images, audio, video, LiDAR), modern GenAI and LLM attacks (data poisoning, privacy and memorization, prompt injection), decision models, and why security and safety belong in your evals. 28 slides plus an appendix, about 21 minutes, grouped by type of AI system: classifiers and decision models, physical attacks, transformers and agents, then defences.
+A 25-minute talk on adversarial attacks against AI systems: their origin in 2013, attacks across every modality (text, images, audio, video, LiDAR), modern GenAI and LLM attacks (data poisoning, privacy and memorization, prompt injection), decision models, and why security and safety belong in your evals. 29 slides plus an appendix, about 21 minutes, grouped by type of AI system: classifiers and decision models, physical attacks, transformers and agents, then defences.
 
 ## Promo video
 
