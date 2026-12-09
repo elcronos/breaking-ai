@@ -986,6 +986,7 @@ body.presenting #presenter{display:block}
     .s09 .view canvas{position:absolute;left:0;top:0;width:1260px;height:700px;border-radius:var(--r)}
     .s09 .tag3d{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;pointer-events:none}
     .s09 .tag3d .pill{font-size:40px;padding:10px 22px;background:#fff;color:var(--b);border:3px solid var(--b)}
+    .s09 .t-obs, .s09 .t-adv{margin:-86px 0 0 -200px}   /* centred above the obstacle, inside the cropped scan */
     .s09 .lg{display:flex;align-items:center;gap:14px;font:400 26px var(--sans);color:var(--grey-1)}
     .s09 .lg i{display:inline-block;width:14px;height:14px;border-radius:50%}
   </style>
@@ -1042,19 +1043,29 @@ body.presenting #presenter{display:block}
     <div class="ph" style="position:relative;width:1560px;height:623px;margin-top:26px;overflow:hidden"><img data-src="a/real/cao_lidar_adv.2d1feaaf3c.jpg" alt="Cao et al. pipeline: a benign object is detected by LiDAR perception, the adversarial object is not" style="display:block;width:100%;height:100%;object-fit:contain;background:#fff"></div>
     <div class="cite" style="margin-top:14px">Cao et al., Adversarial Objects Against LiDAR-Based Autonomous Driving Systems, arXiv 1907.05418, 2019 (Baidu Apollo).</div>
   </div>
-  <!-- beat 5: the real object -->
+  <!-- beats 5 and 6: what is on the road, beside the scan. Beat 5 a plain box, beat 6 the object they printed -->
   <div class="abs real hid" style="left:940px;top:300px;width:860px;height:640px">
-    <div class="box ph" style="left:0;top:0;width:470px;height:588px"><img data-src="a/real/cao_object.1916639026.jpg" alt="A white, faceted 3D-printed object lying on an asphalt road"></div>
-    <div class="abs" style="left:510px;top:6px;width:350px">
-      <div style="font:600 46px/1.12 var(--sans);letter-spacing:-.025em;color:var(--ink)">A 3D-printed object the LiDAR detector never saw.</div>
-      <div class="label" style="margin-top:28px;color:var(--ink)">Not detected in any of 36 frames from a moving car.</div>
+    <div class="abs rb" style="left:0;top:0;width:860px;height:640px">
+      <div class="box ph" style="left:0;top:0;width:470px;height:588px"><img data-src="a/illus/plain_box_road.90e1752b74.jpg" alt="Illustration: a plain cardboard box lying on an asphalt road"></div>
+      <div class="abs" style="left:22px;top:22px"><span class="flag" style="background:#fff">ILLUSTRATION</span></div>
+      <div class="abs" style="left:510px;top:6px;width:350px">
+        <div style="font:600 46px/1.12 var(--sans);letter-spacing:-.025em;color:var(--ink)">A plain box on the road.</div>
+        <div class="label" style="margin-top:28px;color:var(--ink)">An ordinary shape. The detector knows it.</div>
+      </div>
     </div>
-    <div class="cite abs" style="left:0;top:606px;width:860px">Cao et al., Adversarial Objects Against LiDAR-Based Autonomous Driving Systems, arXiv 1907.05418, 2019 (Baidu Apollo).</div>
+    <div class="abs ra hid" style="left:0;top:0;width:860px;height:640px">
+      <div class="box ph" style="left:0;top:0;width:470px;height:588px"><img data-src="a/real/cao_object.1916639026.jpg" alt="A white, faceted 3D-printed object lying on an asphalt road"></div>
+      <div class="abs" style="left:510px;top:6px;width:350px">
+        <div style="font:600 46px/1.12 var(--sans);letter-spacing:-.025em;color:var(--ink)">A 3D-printed object the LiDAR detector never saw.</div>
+        <div class="label" style="margin-top:28px;color:var(--ink)">Not detected in any of 36 frames from a moving car.</div>
+      </div>
+      <div class="cite abs" style="left:0;top:606px;width:860px">Cao et al., Adversarial Objects Against LiDAR-Based Autonomous Driving Systems, arXiv 1907.05418, 2019 (Baidu Apollo).</div>
+    </div>
   </div>
   <div class="ledger hid">NOT TESTED <b>robustness</b></div>
   </div>
 
-  <aside class="notes">Self-driving cars also see in 3D. A car with a LiDAR on its roof, a car ahead, a person by the road. [click] A LiDAR is a spinning laser. Each time the beam hits something, it measures the distance, and that becomes one dot. Round after round the dots pile up. [click] This is what the car actually sees: almost ninety thousand dots, and the detector finds a car and a pedestrian. [click] In this simulation, add twenty carefully placed points. The pedestrian box flickers, and it is gone, yet the person's points never moved. [click] Here is the real attack, from the paper: a normal object is detected; a 3D-printed one with an adversarial shape is not. [click] This is the actual object they printed. On a real road, the LiDAR detector of an industry driving platform never saw it. Picture it: a plain box on the road is detected, and the car stops. [click] The printed shape: nothing detected, and the car drives straight into it. Cameras, lasers: every sensor is an input. And nobody tested for it.</aside>
+  <aside class="notes">Self-driving cars also see in 3D. A car with a LiDAR on its roof, a car ahead, a person by the road. [click] A LiDAR is a spinning laser. Each time the beam hits something, it measures the distance, and that becomes one dot. Round after round the dots pile up. [click] This is what the car actually sees: almost ninety thousand dots, and the detector finds a car and a pedestrian. [click] In this simulation, add twenty carefully placed points. The pedestrian box flickers, and it is gone, yet the person's points never moved. [click] Here is the real attack, from the paper: a normal object is detected; a 3D-printed one with an adversarial shape is not. [click] Picture it as the car sees it: rings of dots on the road, and a plain box ahead, a few rows of dots. The detector says obstacle, and the car stops. [click] Now the shape they 3D printed. On a real road, the LiDAR detector of an industry driving platform never saw it, in any of 36 frames. Nothing detected, and the car drives straight into it. Cameras, lasers: every sensor is an input. And nobody tested for it.</aside>
 </section>
 <section class="slide" data-id="s09b" data-seconds="32" data-title="Camouflage for algorithms">
   <style>
@@ -3030,7 +3041,7 @@ body.presenting #presenter{display:block}
 </div>
 <div id="presenter"></div><div id="blank"></div>
 <div id="hint">N notes · R replay · B blank · M motion · F full</div>
-<script>window.DECK_WEB={"three": "a/three.min.7a7802bf4f.js", "data": {"scene:invisible": "a/3d/scene_invisible.17f2550b52.json", "scene:nes": "a/3d/scene_nes.33efb74b7b.json", "scene:pixels": "a/3d/scene_pixels.76d228e66c.json", "scene:song": "a/3d/scene_song.ba40824e5b.json", "scene:stop": "a/3d/scene_stop.82dca594cb.json", "scene:surgery": "a/3d/scene_surgery.bcb72e5208.json", "scene:twin": "a/3d/scene_twin.bd31170be1.json", "lidar": "a/3d/lidar_scene.0215306e7b.json"}, "needs": {"s04b": ["three", "scene:pixels"], "s06": ["three", "scene:stop"], "s07": ["three", "scene:invisible"], "s09": ["three", "lidar"], "s08b": ["three", "scene:song"], "s24t": ["three", "scene:surgery"], "sx18d": ["scene:nes"], "sx11v": ["three"]}, "order": ["a/real/aws_logo_white.13f40752ec.svg", "a/pptx/adv_panda.0f1cf895b2.png", "three", "scene:pixels", "a/real/pixels_clean.9dd034bd01.png", "a/clean/pill_orig.e710ff7b64.png", "a/clean/pill_signal.9343c749bd.png", "a/clean/pill_adv.89d2cb640b.png", "a/parcel/intact.1bddbdd0b2.jpg", "a/parcel/dented.d8ad433d9c.jpg", "a/parcel/st_dented.5f8a5239d6.png", "a/parcel/st_torn.79b201e3cf.png", "a/parcel/st_crushed.1927c89a6f.png", "a/parcel/st_damaged.f80088e4bd.png", "a/parcel/st_fragile.7a919fd528.png", "a/parcel/st_care.f0483eeaf1.png", "scene:stop", "a/real/eykholt_stop.956f6fd085.jpg", "scene:invisible", "a/3d/invisible_still.397704e9de.jpg", "a/real/xu_tshirt.aba72a7e75.jpg", "a/real/shirts_store.ac4f8d8d36.jpg", "lidar", "a/real/cao_lidar_adv.2d1feaaf3c.jpg", "a/real/cao_object.1916639026.jpg", "a/real/f117_nighthawk.d63d65e118.jpg", "a/real/hollander_aerial_patch.5ad05b1bda.png", "scene:song", "a/real/zhang_dolphin_kit.d29c249187.jpg", "scene:surgery", "a/3d/surgery_still.81cd67d46e.jpg", "a/real/nightshade_poison_dog.990ba9232c.png", "a/real/nightshade_dog_0.990254529a.jpg", "a/real/nightshade_dog_50.1fd0d6f1ee.jpg", "a/real/nightshade_dog_100.f4baf41e40.jpg", "a/real/nightshade_dog_300.b6f6a74efb.jpg", "a/real/nightshade_car_0.74bb187307.jpg", "a/real/nightshade_car_50.86d85afa98.jpg", "a/real/nightshade_car_100.377319ac57.jpg", "a/real/nightshade_car_300.a8451afa7f.jpg", "a/real/nightshade_stop_0.da91829d86.jpg", "a/real/nightshade_stop_50.d53b28edaa.jpg", "a/real/nightshade_stop_100.abbca35e3c.jpg", "a/real/nightshade_stop_300.4590d5105b.jpg", "a/shots/mem_pair.ac9b8cb8bb.png", "a/shots/linkedin_profile.0a2b6ae8e5.png", "a/shots/linkedin_message.b8c9fcda40.png", "a/shots/carlini_memorization.b2d3ff293a.png", "a/real/cv_weak.e50ee69270.png", "a/real/cv_weak_hidden.7e188e9449.png", "a/real/cv_news_entrepreneur.b1d4465f96.jpg", "a/real/case_paper_before.0401cffc4b.jpg", "a/real/case_paper_after.5272ea7662.jpg", "a/real/case_google_papers.209f95c0be.jpg", "a/real/case_guardian.b91bbdf036.jpg", "a/real/case_arxiv_study.161ed4066e.jpg", "scene:nes", "a/real/pestana_tank_ostrich.d015ec2904.png", "a/real/pestana_aircraft_kite.b3f6f04e10.png", "a/real/nightshade_anchor_cat.a282c2a1d8.png", "a/real/nightshade_poison_portrait.20ec8d1d11.png", "a/real/nightshade_poison_puppy.53ad5efa46.png"], "sw": "sw.js"};</script>
+<script>window.DECK_WEB={"three": "a/three.min.7a7802bf4f.js", "data": {"scene:invisible": "a/3d/scene_invisible.17f2550b52.json", "scene:nes": "a/3d/scene_nes.33efb74b7b.json", "scene:pixels": "a/3d/scene_pixels.76d228e66c.json", "scene:song": "a/3d/scene_song.ba40824e5b.json", "scene:stop": "a/3d/scene_stop.82dca594cb.json", "scene:surgery": "a/3d/scene_surgery.bcb72e5208.json", "scene:twin": "a/3d/scene_twin.bd31170be1.json", "lidar": "a/3d/lidar_scene.0215306e7b.json"}, "needs": {"s04b": ["three", "scene:pixels"], "s06": ["three", "scene:stop"], "s07": ["three", "scene:invisible"], "s09": ["three", "lidar"], "s08b": ["three", "scene:song"], "s24t": ["three", "scene:surgery"], "sx18d": ["scene:nes"], "sx11v": ["three"]}, "order": ["a/real/aws_logo_white.13f40752ec.svg", "a/pptx/adv_panda.0f1cf895b2.png", "three", "scene:pixels", "a/real/pixels_clean.9dd034bd01.png", "a/clean/pill_orig.e710ff7b64.png", "a/clean/pill_signal.9343c749bd.png", "a/clean/pill_adv.89d2cb640b.png", "a/parcel/intact.1bddbdd0b2.jpg", "a/parcel/dented.d8ad433d9c.jpg", "a/parcel/st_dented.5f8a5239d6.png", "a/parcel/st_torn.79b201e3cf.png", "a/parcel/st_crushed.1927c89a6f.png", "a/parcel/st_damaged.f80088e4bd.png", "a/parcel/st_fragile.7a919fd528.png", "a/parcel/st_care.f0483eeaf1.png", "scene:stop", "a/real/eykholt_stop.956f6fd085.jpg", "scene:invisible", "a/3d/invisible_still.397704e9de.jpg", "a/real/xu_tshirt.aba72a7e75.jpg", "a/real/shirts_store.ac4f8d8d36.jpg", "lidar", "a/real/cao_lidar_adv.2d1feaaf3c.jpg", "a/illus/plain_box_road.90e1752b74.jpg", "a/real/cao_object.1916639026.jpg", "a/real/f117_nighthawk.d63d65e118.jpg", "a/real/hollander_aerial_patch.5ad05b1bda.png", "scene:song", "a/real/zhang_dolphin_kit.d29c249187.jpg", "scene:surgery", "a/3d/surgery_still.81cd67d46e.jpg", "a/real/nightshade_poison_dog.990ba9232c.png", "a/real/nightshade_dog_0.990254529a.jpg", "a/real/nightshade_dog_50.1fd0d6f1ee.jpg", "a/real/nightshade_dog_100.f4baf41e40.jpg", "a/real/nightshade_dog_300.b6f6a74efb.jpg", "a/real/nightshade_car_0.74bb187307.jpg", "a/real/nightshade_car_50.86d85afa98.jpg", "a/real/nightshade_car_100.377319ac57.jpg", "a/real/nightshade_car_300.a8451afa7f.jpg", "a/real/nightshade_stop_0.da91829d86.jpg", "a/real/nightshade_stop_50.d53b28edaa.jpg", "a/real/nightshade_stop_100.abbca35e3c.jpg", "a/real/nightshade_stop_300.4590d5105b.jpg", "a/shots/mem_pair.ac9b8cb8bb.png", "a/shots/linkedin_profile.0a2b6ae8e5.png", "a/shots/linkedin_message.b8c9fcda40.png", "a/shots/carlini_memorization.b2d3ff293a.png", "a/real/cv_weak.e50ee69270.png", "a/real/cv_weak_hidden.7e188e9449.png", "a/real/cv_news_entrepreneur.b1d4465f96.jpg", "a/real/case_paper_before.0401cffc4b.jpg", "a/real/case_paper_after.5272ea7662.jpg", "a/real/case_google_papers.209f95c0be.jpg", "a/real/case_guardian.b91bbdf036.jpg", "a/real/case_arxiv_study.161ed4066e.jpg", "scene:nes", "a/real/pestana_tank_ostrich.d015ec2904.png", "a/real/pestana_aircraft_kite.b3f6f04e10.png", "a/real/nightshade_anchor_cat.a282c2a1d8.png", "a/real/nightshade_poison_portrait.20ec8d1d11.png", "a/real/nightshade_poison_puppy.53ad5efa46.png"], "sw": "sw.js"};</script>
 <script>/* Breaking AI deck engine. Dependency free. 1920x1080 stage, click-driven beats.
    Slide contract:
      <section class="slide" data-id="sNN" data-seconds="35" data-title="..."> ...markup... <aside class="notes">...</aside></section>
@@ -4733,30 +4744,89 @@ Deck.register('s92', {
       }
       const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.BufferAttribute(sp, 3)); sg.setDrawRange(0, 0);
       scene.add(new T.Points(sg, new T.PointsMaterial({ color: 0xE0301E, size: 0.17, sizeAttenuation: true })));
-      // ---- beat 5 and 6 demo: a car drives at an obstacle, as dots. A plain box is detected; the printed shape is not ----
-      const DX = 60, OZ = -14, demo = new T.Group(); demo.visible = false; scene.add(demo);
-      const hs = k => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+      // ---- beats 5 and 6: a car drives at an obstacle, seen the way its LiDAR sees it. A plain box is detected; the printed shape is not ----
+      // Scanned live from the roof sensor, 32 beams (half the scene above, so the rows stay readable): the road comes back as rings around the car (an empty
+      // circle under it, where no beam lands), an object as rows of dots, one per beam, and the road behind it is in its shadow.
+      const DX = 60, OZ = -14, SH = SENSOR_Y, demo = new T.Group(); demo.visible = false; scene.add(demo);
+      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
       const dots = (arr, color, size) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(arr), 3)); return new T.Points(g, new T.PointsMaterial({ color, size, sizeAttenuation: true })); };
-      { const gp = []; let k = 0;                                          // the road as scan rings
-        for (let z = 8; z > -26; z -= 0.42) for (let x = -4.2; x <= 4.2; x += 0.3) gp.push(DX + x + (hs(k++) - 0.5) * 0.08, 0.01, z + (hs(k++) - 0.5) * 0.08);
-        demo.add(dots(gp, 0xB4B5BC, 0.07)); }
+      const DCH = 32, ESTEP = (EHI - ELO) / (DCH - 1), AZS = 0.4 * Math.PI / 180;   // beam spacing; 0.4 degrees between dots along a row on objects
+      const RX = [], RZ = [], RR = [], RA = [];
+      for (let k = 0; k < DCH; k++) {                                        // every beam that meets the ground within about 40 m draws a ring
+        const e = (ELO + k * ESTEP) * Math.PI / 180; if (e > -0.045) break;
+        const R = SH / Math.tan(-e);
+        for (let i = 0; i < 1440; i++) { const a = i / 1440 * 2 * Math.PI, x = Math.sin(a) * R; if (Math.abs(x) > 16) continue; RX.push(x); RZ.push(-Math.cos(a) * R); RR.push(R); RA.push(a); }
+      }
+      const NG = RX.length, gpos = new Float32Array(NG * 3), gcol = new Float32Array(NG * 3);
+      for (let k = 0; k < NG; k++) { gpos[k * 3] = RX[k]; gpos[k * 3 + 1] = 0.01; gpos[k * 3 + 2] = RZ[k]; }
+      const gg = new T.BufferGeometry(); gg.setAttribute('position', new T.BufferAttribute(gpos, 3)); gg.setAttribute('color', new T.BufferAttribute(gcol, 3));
+      const gnd = new T.Points(gg, new T.PointsMaterial({ size: 0.055, vertexColors: true, sizeAttenuation: true })); demo.add(gnd);
+      // grey by what the beam hit; lane paint returns stronger (drawn darker); no return in the obstacle's shadow (white = page)
+      const shadeGround = (sz, ox, oz, oh, orad) => {
+        const dx0 = ox - DX, dz0 = oz - sz, dO = Math.hypot(dx0, dz0), aO = Math.atan2(dx0, -dz0), half = Math.atan2(orad, dO), far = dO * SH / Math.max(0.05, SH - oh);
+        for (let k = 0; k < NG; k++) {
+          const ax = Math.abs(RX[k]), zw = sz + RZ[k];
+          let g;
+          if (ax > 5.5) g = 0.86;                                             // pavement
+          else if (ax > 5.1) g = 0.3;                                         // curb
+          else if (Math.abs(ax - 1.75) < 0.09 && (((zw % 9) + 9) % 9) < 3) g = 0.34;   // lane dashes
+          else g = 0.6 + Math.min(0.22, RR[k] * 0.006);
+          if (RR[k] > dO && RR[k] < far) { let d = Math.abs(RA[k] - aO); if (d > Math.PI) d = 2 * Math.PI - d; if (d < half) g = 1; }
+          gcol[k * 3] = gcol[k * 3 + 1] = gcol[k * 3 + 2] = g;
+        }
+        gg.attributes.color.needsUpdate = true;
+      };
       const dcar = new T.Group(); { const M = I.meshes.ego, v = new Int16Array(bin(M.v).buffer), cp = [];
         let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, y0 = 1e9;
         for (let k = 0; k < v.length; k += 3) { x0 = Math.min(x0, v[k]); x1 = Math.max(x1, v[k]); y0 = Math.min(y0, v[k + 1]); z0 = Math.min(z0, v[k + 2]); z1 = Math.max(z1, v[k + 2]); }
         for (let k = 0; k < v.length; k += 6) cp.push((v[k] - (x0 + x1) / 2) / 100, (v[k + 1] - y0) / 100, (v[k + 2] - (z0 + z1) / 2) / 100);
         dcar.add(dots(cp, 0x4A4B52, 0.06)); dcar.userData.half = (z1 - z0) / 200; }
       demo.add(dcar);
-      const S0 = 0.9, obox = new T.Group(); { const bp2 = [], n = 10;     // a plain box, dotted on every face
-        for (let f = 0; f < 6; f++) for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) {
-          const a = i / n * S0 - S0 / 2, b = j / n * S0, ax = f >> 1, sg2 = f & 1 ? S0 / 2 : -S0 / 2;
-          if (ax === 0) bp2.push(sg2, b, a); else if (ax === 1) bp2.push(a, f & 1 ? S0 : 0, j / n * S0 - S0 / 2); else bp2.push(a, b, sg2);
+      // the two objects as dense surface samples (position + outward normal); each frame the beams pick their returns from these
+      const NS = 36000, S0 = 0.9;
+      const SBOX = { p: new Float32Array(NS * 3), n: new Float32Array(NS * 3) };
+      for (let k = 0; k < NS; k++) {                                         // a plain box: four sides and the top
+        const f = k % 5, h = S0 / 2, u = rnd() * S0 - h, v = rnd() * S0;
+        const P = f === 0 ? [h, v, u] : f === 1 ? [-h, v, u] : f === 2 ? [u, v, h] : f === 3 ? [u, v, -h] : [u, S0, v - h];
+        const N = f === 0 ? [1, 0, 0] : f === 1 ? [-1, 0, 0] : f === 2 ? [0, 0, 1] : f === 3 ? [0, 0, -1] : [0, 1, 0];
+        SBOX.p.set(P, k * 3); SBOX.n.set(N, k * 3);
+      }
+      const SADV = { p: new Float32Array(NS * 3), n: new Float32Array(NS * 3) };
+      { const ig = new T.IcosahedronGeometry(0.62, 3), pa = ig.attributes.position, V = [];   // the printed shape: an irregular, faceted lump
+        const hq = k => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+        for (let k = 0; k < pa.count; k++) { const x = pa.getX(k), y = pa.getY(k), z = pa.getZ(k), d = 1 + 0.38 * (hq(Math.round((x * 7 + y * 13 + z * 5) * 10)) - 0.5) + 0.2 * Math.sin(x * 9) * Math.cos(z * 7);
+          V.push(x * d, Math.max(0, y * d * 0.8 + 0.5), z * d); }
+        const nt = V.length / 9, area = new Float32Array(nt), A = new T.Vector3(), B = new T.Vector3(), C = new T.Vector3(), N = new T.Vector3(), M = new T.Vector3();
+        let tot = 0;
+        for (let i = 0; i < nt; i++) { A.fromArray(V, i * 9); B.fromArray(V, i * 9 + 3); C.fromArray(V, i * 9 + 6); tot += area[i] = B.clone().sub(A).cross(C.clone().sub(A)).length() / 2; }
+        for (let k = 0, i = 0, acc = area[0]; k < NS; k++) {
+          const want = (k + rnd()) / NS * tot; while (acc < want && i < nt - 1) acc += area[++i];
+          A.fromArray(V, i * 9); B.fromArray(V, i * 9 + 3); C.fromArray(V, i * 9 + 6);
+          let u = rnd(), w = rnd(); if (u + w > 1) { u = 1 - u; w = 1 - w; }
+          M.copy(A).addScaledVector(B.clone().sub(A), u).addScaledVector(C.clone().sub(A), w);
+          N.copy(B).sub(A).cross(C.clone().sub(A)).normalize();
+          if (N.dot(M.clone().sub(new T.Vector3(0, 0.5, 0))) < 0) N.negate();
+          SADV.p.set([M.x, M.y, M.z], k * 3); SADV.n.set([N.x, N.y, N.z], k * 3);
+        } }
+      const obox = new T.Group(), oadv = new T.Group(); demo.add(obox, oadv);       // transforms only; the dots are the scan below
+      const MAXP = 5000, opos = new Float32Array(MAXP * 3), og = new T.BufferGeometry(); og.setAttribute('position', new T.BufferAttribute(opos, 3)); og.setDrawRange(0, 0);
+      const omat = new T.PointsMaterial({ color: 0x18181E, size: 0.06, sizeAttenuation: true }), opts = new T.Points(og, omat); opts.frustumCulled = false; demo.add(opts);
+      const cells = new Map(), v3 = new T.Vector3(), n3 = new T.Vector3(), nm = new T.Matrix3();
+      const scanObject = (Sm, obj, sx, sy, sz) => {
+        obj.updateMatrixWorld(true); nm.getNormalMatrix(obj.matrixWorld); cells.clear();
+        for (let k = 0; k < NS; k++) {
+          v3.fromArray(Sm.p, k * 3).applyMatrix4(obj.matrixWorld); n3.fromArray(Sm.n, k * 3).applyMatrix3(nm);
+          const dx = v3.x - sx, dy = v3.y - sy, dz = v3.z - sz;
+          if (n3.x * dx + n3.y * dy + n3.z * dz >= 0) continue;              // faces away from the sensor
+          const hd = Math.hypot(dx, dz), f = (Math.atan2(dy, hd) * 180 / Math.PI - ELO) / ESTEP, row = Math.round(f);
+          if (row < 0 || row >= DCH || Math.abs(f - row) > 0.2) continue;     // between two beams
+          const key = row * 8192 + (Math.round(Math.atan2(dx, -dz) / AZS) & 8191), d = hd * hd + dy * dy, o = cells.get(key);
+          if (!o || d < o[0]) cells.set(key, [d, v3.x, v3.y, v3.z]);         // one return per beam: the nearest surface
         }
-        obox.add(dots(bp2, 0x18181E, 0.06)); }
-      const oadv = new T.Group(); { const ig = new T.IcosahedronGeometry(0.62, 3), pa = ig.attributes.position, ap = [];   // the printed shape: an irregular, faceted lump
-        for (let k = 0; k < pa.count; k++) { const x = pa.getX(k), y = pa.getY(k), z = pa.getZ(k), d = 1 + 0.38 * (hs(Math.round((x * 7 + y * 13 + z * 5) * 10)) - 0.5) + 0.2 * Math.sin(x * 9) * Math.cos(z * 7);
-          ap.push(x * d, Math.max(0, y * d * 0.8 + 0.5), z * d); }
-        oadv.add(dots(ap, 0xE0301E, 0.07)); }
-      demo.add(obox, oadv);
+        let m = 0; for (const o of cells.values()) { if (m >= MAXP) break; opos[m * 3] = o[1]; opos[m * 3 + 1] = o[2]; opos[m * 3 + 2] = o[3]; m++; }
+        og.setDrawRange(0, m); og.attributes.position.needsUpdate = true;
+      };
+      let lastScan = '';
       const obsBox = tubeBox(T, [-S0 / 2 - 0.12, 0, -S0 / 2 - 0.12], [S0 / 2 + 0.12, S0 + 0.12, S0 / 2 + 0.12], 0x2238E6, 0.035); obsBox.visible = false; obox.add(obsBox);
       const obsTop = new T.Vector3(), DZ = new T.Vector3(DX, 0, 0);
       // sweep: 0..REVS turns of the beam; solid: opacity of the real world; cloud: 0 = intro camera, 1 = point cloud camera
@@ -4783,15 +4853,22 @@ Deck.register('s92', {
         }
         if (st.demo) {                                                   // the demo street: three quarter view behind and right of the car
           const sx = (Math.random() - 0.5) * 0.5 * st.shake, sy = (Math.random() - 0.5) * 0.35 * st.shake;
-          px = DX + 2.6 + sx; py = 2.6 + sy; pz = st.dcz + 5.6; lx = DX + 0.9; ly = 0.45; lz = st.dcz - 7.5;   // chase camera, behind and right
+          px = DX + 1.5 + sx; py = 5.6 + sy; pz = st.dcz + 6.4; lx = DX + 0.2; ly = 0; lz = st.dcz - 6.8;   // high chase camera, like a LiDAR viewer: the rings around the car and the road ahead
         }
+        const fov = st.demo ? 50 : 38; if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
         cam.position.set(px, py, pz); cam.lookAt(lx, ly, lz);
         demo.visible = !!st.demo;
         if (st.demo) {
-          dcar.position.set(DX, 0, st.dcz);
+          dcar.position.set(DX, 0, st.dcz); gnd.position.set(DX, 0, st.dcz);
           const ob = st.obj === 'box' ? obox : oadv; obox.visible = st.obj === 'box'; oadv.visible = st.obj === 'adv';
           ob.position.set(DX, st.obj === 'adv' ? 0.25 * Math.sin(Math.PI * Math.min(1, st.orot)) : 0, OZ - st.ofz); ob.rotation.set(st.orot * 1.3, st.orot * 0.6, st.orot * 0.9);
           obsBox.visible = st.obj === 'box' && st.det > 0;
+          const sk = st.obj + st.dcz.toFixed(3) + '/' + st.ofz.toFixed(3) + '/' + st.orot.toFixed(3);
+          if (sk !== lastScan) {                                         // rescan only when something moved
+            lastScan = sk; omat.color.set(st.obj === 'box' ? 0x18181E : 0xE0301E);
+            scanObject(st.obj === 'box' ? SBOX : SADV, ob, DX, SH, st.dcz);
+            shadeGround(st.dcz, DX, OZ - st.ofz, st.obj === 'box' ? S0 : 1.05, st.obj === 'box' ? S0 * 0.6 : 0.7);
+          }
           obsTop.set(DX, 1.35, OZ - st.ofz);
           place(c.q('.t-obs'), obsTop); place(c.q('.t-adv'), obsTop);
         }
@@ -4878,11 +4955,6 @@ Deck.register('s92', {
         FX.anim(c.q('.view'), [{ clipPath: 'inset(0px 0px 0px 0px)' }, { clipPath: 'inset(0px 230px 50px 270px)' }], { dur: 800, ease: FX.ease.inout });
         await FX.move(c.q('.view'), { x: -270, y: 0, scale: 1, dur: 800 });
         await FX.in(c.q('.real'), { y: 18, dur: 800 });
-        // ledger chip: FX.stamp motion, then restore the chip's own markup and class
-        const L = c.q('.ledger'), inner = L.innerHTML;
-        const stamped = FX.stamp(L, '', 'ledger');
-        L.innerHTML = inner; L.classList.remove('pill');
-        await stamped;
         let shown = false;
         await FX.tween(2600, v => {
           st.dcz = lerp(6, st.stopZ, v);
@@ -4896,6 +4968,8 @@ Deck.register('s92', {
         FX.fade(c.qa('.t-obs, .dsc .pill'), 0, { dur: 250 });
         Object.assign(st, { demo: 1, obj: 'adv', dcz: 6, ofz: 0, orot: 0, shake: 0, det: 0 });
         c.q('.dk').textContent = 'The printed shape';
+        FX.fade(c.q('.rb'), 0, { dur: 350 });
+        FX.in(c.q('.ra'), { y: 12, dur: 600, delay: 250 });
         FX.in(c.q('.t-adv'), { y: 8, dur: 350, delay: 300 });
         await FX.tween(2000, v => { st.dcz = lerp(6, st.hitZ, v); }, v => Math.pow(v, 1.5));
         await FX.tween(650, v => {
@@ -4904,6 +4978,11 @@ Deck.register('s92', {
         }, v => v);
         st.shake = 0;
         await FX.stamp(c.q('.dsc .pill'), 'Not detected: crash', 'attackp');
+        // ledger chip: FX.stamp motion, then restore the chip's own markup and class
+        const L = c.q('.ledger'), inner = L.innerHTML;
+        const stamped = FX.stamp(L, '', 'ledger');
+        L.innerHTML = inner; L.classList.remove('pill');
+        await stamped;
       },
     ],
   });
