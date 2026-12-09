@@ -12,7 +12,11 @@ Breaking AI: How to Hack Intelligent Systems. AI Disrupt Summit 2026, West Tech 
 
 ## Present
 
-Live: https://elcronos.github.io/breaking-ai/ . Offline: open `breaking_ai_v2_standalone.html` (or `index.html`) in Chrome. It is a single self-contained file and works offline.
+Live: https://elcronos.github.io/breaking-ai/ . The first slide appears at once; images and 3D scenes keep loading in the background (a small status line top left). Once it says "ready · works offline", that browser keeps a copy and the deck also opens without internet.
+
+Backup: download `breaking_ai_v2_standalone.html` and open it in Chrome. It is a single self-contained file (about 17 MB) and works offline.
+
+Files: `index.html` is the page; `a/` holds its images, fonts, three.js and 3D scenes (each name carries a content hash); `sw.js` keeps them for offline use.
 
 | Key | Action |
 |---|---|
