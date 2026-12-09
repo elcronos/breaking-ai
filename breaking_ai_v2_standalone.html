@@ -986,6 +986,7 @@ body.presenting #presenter{display:block}
     .s09 .tag3d{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;pointer-events:none}
     .s09 .tag3d .pill{font-size:40px;padding:10px 22px;background:#fff;color:var(--b);border:3px solid var(--b)}
     .s09 .t-obs, .s09 .t-adv{margin:-86px 0 0 -200px}   /* centred above the obstacle, inside the cropped scan */
+    .s09 .dk{color:rgba(255,255,255,.7)}                /* caption on the dark LiDAR viewer */
     .s09 .lg{display:flex;align-items:center;gap:14px;font:400 26px var(--sans);color:var(--grey-1)}
     .s09 .lg i{display:inline-block;width:14px;height:14px;border-radius:50%}
   </style>
@@ -1064,7 +1065,7 @@ body.presenting #presenter{display:block}
   <div class="ledger hid">NOT TESTED <b>robustness</b></div>
   </div>
 
-  <aside class="notes">Self-driving cars also see in 3D. A car with a LiDAR on its roof, a car ahead, a person by the road. [click] A LiDAR is a spinning laser. Each time the beam hits something, it measures the distance, and that becomes one dot. Round after round the dots pile up. [click] This is what the car actually sees: almost ninety thousand dots, and the detector finds a car and a pedestrian. [click] In this simulation, add twenty carefully placed points. The pedestrian box flickers, and it is gone, yet the person's points never moved. [click] Here is the real attack, from the paper: a normal object is detected; a 3D-printed one with an adversarial shape is not. [click] Picture it as the car sees it: rings of dots on the road, and a plain box ahead, a few rows of dots. The detector says obstacle, and the car stops. [click] Now the shape they 3D printed. On a real road, the LiDAR detector of an industry driving platform never saw it, in any of 36 frames. Nothing detected, and the car drives straight into it. Cameras, lasers: every sensor is an input. And nobody tested for it.</aside>
+  <aside class="notes">Self-driving cars also see in 3D. A car with a LiDAR on its roof, a car ahead, a person by the road. [click] A LiDAR is a spinning laser. Each time the beam hits something, it measures the distance, and that becomes one dot. Round after round the dots pile up. [click] This is what the car actually sees: almost ninety thousand dots, and the detector finds a car and a pedestrian. [click] In this simulation, add twenty carefully placed points. The pedestrian box flickers, and it is gone, yet the person's points never moved. [click] Here is the real attack, from the paper: a normal object is detected; a 3D-printed one with an adversarial shape is not. [click] Picture it as the car sees it: rings of dots on the road, buildings, parked cars and people, each one found by the detector. Ahead, a plain box: obstacle, and the car stops. [click] Now the shape they 3D printed. On a real road, the LiDAR detector of an industry driving platform never saw it, in any of 36 frames. Every car and person still has a box. The shape: nothing detected, and the car drives straight into it. Cameras, lasers: every sensor is an input. And nobody tested for it.</aside>
 </section>
 <section class="slide" data-id="s09b" data-seconds="32" data-title="Camouflage for algorithms">
   <style>
@@ -4663,90 +4664,118 @@ Deck.register('s92', {
       }
       const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.BufferAttribute(sp, 3)); sg.setDrawRange(0, 0);
       scene.add(new T.Points(sg, new T.PointsMaterial({ color: 0xE0301E, size: 0.17, sizeAttenuation: true })));
-      // ---- beats 5 and 6: a car drives at an obstacle, seen the way its LiDAR sees it. A plain box is detected; the printed shape is not ----
-      // Scanned live from the roof sensor, 32 beams (half the scene above, so the rows stay readable): the road comes back as rings around the car (an empty
-      // circle under it, where no beam lands), an object as rows of dots, one per beam, and the road behind it is in its shadow.
+      // ---- beats 5 and 6: a car drives at an obstacle, seen the way its LiDAR sees it: a dark viewer, dots coloured by
+      // return strength (dark red weak, yellow strong). One ray per beam and azimuth from the roof sensor: the road comes back
+      // as rings around the car (an empty circle under it, where no beam lands), building fronts and parked cars and people
+      // as rows of dots, and whatever is behind an object is in its shadow. A plain box is detected; the printed shape is not.
       const DX = 60, OZ = -14, SH = SENSOR_Y, demo = new T.Group(); demo.visible = false; scene.add(demo);
       let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-      const dots = (arr, color, size) => { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(arr), 3)); return new T.Points(g, new T.PointsMaterial({ color, size, sizeAttenuation: true })); };
-      const DCH = 32, ESTEP = (EHI - ELO) / (DCH - 1), AZS = 0.4 * Math.PI / 180;   // beam spacing; 0.4 degrees between dots along a row on objects
-      const RX = [], RZ = [], RR = [], RA = [];
-      for (let k = 0; k < DCH; k++) {                                        // every beam that meets the ground within about 40 m draws a ring
-        const e = (ELO + k * ESTEP) * Math.PI / 180; if (e > -0.045) break;
-        const R = SH / Math.tan(-e);
-        for (let i = 0; i < 1440; i++) { const a = i / 1440 * 2 * Math.PI, x = Math.sin(a) * R; if (Math.abs(x) > 16) continue; RX.push(x); RZ.push(-Math.cos(a) * R); RR.push(R); RA.push(a); }
+      const NB = 64, NA = 1000, ESTEP = (EHI - ELO) / (NB - 1), AZS = 2 * Math.PI / NA, XW = 7.4, WH = 9, DMAX = 46, NC = NB * NA;
+      const ETAN = new Float32Array(NB); for (let k = 0; k < NB; k++) ETAN[k] = Math.tan((ELO + k * ESTEP) * Math.PI / 180);
+      const ASIN = new Float32Array(NA), ACOS = new Float32Array(NA); for (let i = 0; i < NA; i++) { ASIN[i] = Math.sin(i * AZS); ACOS[i] = Math.cos(i * AZS); }
+      // the static part of the world, in the car's frame: flat road and two building fronts (horizontal distance per ray)
+      const baseD = new Float32Array(NC), baseT = new Uint8Array(NC);          // T: 0 no return, 1 road, 2 building
+      for (let k = 0; k < NB; k++) for (let i = 0; i < NA; i++) {
+        const c = k * NA + i, te = ETAN[k], sa = Math.abs(ASIN[i]);
+        let d = te < 0 ? SH / -te : Infinity, t = 1;
+        if (sa > 1e-4) { const dw = XW / sa, yw = SH + dw * te; if (dw < d && yw >= 0 && yw <= WH) { d = dw; t = 2; } }
+        if (d > DMAX) { baseD[c] = Infinity; baseT[c] = 0; } else { baseD[c] = d; baseT[c] = t; }
       }
-      const NG = RX.length, gpos = new Float32Array(NG * 3), gcol = new Float32Array(NG * 3);
-      for (let k = 0; k < NG; k++) { gpos[k * 3] = RX[k]; gpos[k * 3 + 1] = 0.01; gpos[k * 3 + 2] = RZ[k]; }
-      const gg = new T.BufferGeometry(); gg.setAttribute('position', new T.BufferAttribute(gpos, 3)); gg.setAttribute('color', new T.BufferAttribute(gcol, 3));
-      const gnd = new T.Points(gg, new T.PointsMaterial({ size: 0.055, vertexColors: true, sizeAttenuation: true })); demo.add(gnd);
-      // grey by what the beam hit; lane paint returns stronger (drawn darker); no return in the obstacle's shadow (white = page)
-      const shadeGround = (sz, ox, oz, oh, orad) => {
-        const dx0 = ox - DX, dz0 = oz - sz, dO = Math.hypot(dx0, dz0), aO = Math.atan2(dx0, -dz0), half = Math.atan2(orad, dO), far = dO * SH / Math.max(0.05, SH - oh);
-        for (let k = 0; k < NG; k++) {
-          const ax = Math.abs(RX[k]), zw = sz + RZ[k];
-          let g;
-          if (ax > 5.5) g = 0.86;                                             // pavement
-          else if (ax > 5.1) g = 0.3;                                         // curb
-          else if (Math.abs(ax - 1.75) < 0.09 && (((zw % 9) + 9) % 9) < 3) g = 0.34;   // lane dashes
-          else g = 0.6 + Math.min(0.22, RR[k] * 0.006);
-          if (RR[k] > dO && RR[k] < far) { let d = Math.abs(RA[k] - aO); if (d > Math.PI) d = 2 * Math.PI - d; if (d < half) g = 1; }
-          gcol[k * 3] = gcol[k * 3 + 1] = gcol[k * 3 + 2] = g;
+      // surface samples of a triangle mesh (positions only); a return is snapped onto its beam, so rows stay crisp
+      const sampleTris = (V, I3, n) => {
+        const nt = I3 ? I3.length / 3 : V.length / 9, area = new Float32Array(nt), g = (t, j) => (I3 ? I3[t * 3 + j] : t * 3 + j) * 3;
+        let tot = 0;
+        for (let t = 0; t < nt; t++) { const a = g(t, 0), b = g(t, 1), c = g(t, 2), ux = V[b] - V[a], uy = V[b + 1] - V[a + 1], uz = V[b + 2] - V[a + 2], wx = V[c] - V[a], wy = V[c + 1] - V[a + 1], wz = V[c + 2] - V[a + 2];
+          tot += area[t] = Math.hypot(uy * wz - uz * wy, uz * wx - ux * wz, ux * wy - uy * wx) / 2; }
+        const P = new Float32Array(n * 3);
+        for (let k = 0, t = 0, acc = area[0]; k < n; k++) {
+          const want = (k + rnd()) / n * tot; while (acc < want && t < nt - 1) acc += area[++t];
+          const a = g(t, 0), b = g(t, 1), c = g(t, 2); let u = rnd(), w = rnd(); if (u + w > 1) { u = 1 - u; w = 1 - w; }
+          for (let j = 0; j < 3; j++) P[k * 3 + j] = V[a + j] + (V[b + j] - V[a + j]) * u + (V[c + j] - V[a + j]) * w;
         }
-        gg.attributes.color.needsUpdate = true;
+        return P;
       };
-      const dcar = new T.Group(); { const M = I.meshes.ego, v = new Int16Array(bin(M.v).buffer), cp = [];
-        let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, y0 = 1e9;
-        for (let k = 0; k < v.length; k += 3) { x0 = Math.min(x0, v[k]); x1 = Math.max(x1, v[k]); y0 = Math.min(y0, v[k + 1]); z0 = Math.min(z0, v[k + 2]); z1 = Math.max(z1, v[k + 2]); }
-        for (let k = 0; k < v.length; k += 6) cp.push((v[k] - (x0 + x1) / 2) / 100, (v[k + 1] - y0) / 100, (v[k + 2] - (z0 + z1) / 2) / 100);
-        dcar.add(dots(cp, 0x4A4B52, 0.06)); dcar.userData.half = (z1 - z0) / 200; }
-      demo.add(dcar);
-      // the two objects as dense surface samples (position + outward normal); each frame the beams pick their returns from these
-      const NS = 36000, S0 = 0.9;
-      const SBOX = { p: new Float32Array(NS * 3), n: new Float32Array(NS * 3) };
+      // a Tripo mesh centred on its footprint, standing on y = 0, lengthwise along z
+      const tripoV = M => {
+        const v = new Int16Array(bin(M.v).buffer), V = new Float32Array(v.length); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, z0 = 1e9, z1 = -1e9;
+        for (let k = 0; k < v.length; k += 3) { x0 = Math.min(x0, v[k]); x1 = Math.max(x1, v[k]); y0 = Math.min(y0, v[k + 1]); y1 = Math.max(y1, v[k + 1]); z0 = Math.min(z0, v[k + 2]); z1 = Math.max(z1, v[k + 2]); }
+        const sw = (x1 - x0) > (z1 - z0), cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+        for (let k = 0; k < v.length; k += 3) { const x = (v[k] - cx) / 100, z = (v[k + 2] - cz) / 100; V[k] = sw ? z : x; V[k + 1] = (v[k + 1] - y0) / 100; V[k + 2] = sw ? -x : z; }
+        return { V, I: new Uint16Array(bin(M.i).buffer), w: (sw ? z1 - z0 : x1 - x0) / 100, h: (y1 - y0) / 100, l: (sw ? x1 - x0 : z1 - z0) / 100, cx, cz, y0, sw };
+      };
+      // parked cars and people along the street, each found by the detector (light blue boxes)
+      const DET = 0x5FB4FF, mCar = tripoV(I.meshes.car), mPed = tripoV(I.meshes.pedestrian);
+      const props = [[mCar, 3.75, -4.5, 22000], [mCar, -3.75, -27, 22000], [mPed, 6.2, -10.5, 7000], [mPed, -6.3, -1.5, 7000], [mPed, -6.2, -18, 7000], [mPed, 6.3, -31, 7000]];
+      let NPS = 0; props.forEach(p => { NPS += p[3]; });
+      const PS = new Float32Array(NPS * 3); let po = 0;
+      props.forEach(([m, x, z, n]) => {
+        const S = sampleTris(m.V, m.I, n);
+        for (let k = 0; k < n; k++) { PS[(po + k) * 3] = S[k * 3] + DX + x; PS[(po + k) * 3 + 1] = S[k * 3 + 1]; PS[(po + k) * 3 + 2] = S[k * 3 + 2] + z; }
+        po += n;
+        const pd = 0.12, bx = tubeBox(T, [DX + x - m.w / 2 - pd, 0, z - m.l / 2 - pd], [DX + x + m.w / 2 + pd, m.h + pd, z + m.l / 2 + pd], DET, 0.028); demo.add(bx);
+      });
+      // the two obstacles, in their own frame
+      const NS = 30000, S0 = 0.9, SBOX = new Float32Array(NS * 3);
       for (let k = 0; k < NS; k++) {                                         // a plain box: four sides and the top
         const f = k % 5, h = S0 / 2, u = rnd() * S0 - h, v = rnd() * S0;
-        const P = f === 0 ? [h, v, u] : f === 1 ? [-h, v, u] : f === 2 ? [u, v, h] : f === 3 ? [u, v, -h] : [u, S0, v - h];
-        const N = f === 0 ? [1, 0, 0] : f === 1 ? [-1, 0, 0] : f === 2 ? [0, 0, 1] : f === 3 ? [0, 0, -1] : [0, 1, 0];
-        SBOX.p.set(P, k * 3); SBOX.n.set(N, k * 3);
+        SBOX.set(f === 0 ? [h, v, u] : f === 1 ? [-h, v, u] : f === 2 ? [u, v, h] : f === 3 ? [u, v, -h] : [u, S0, v - h], k * 3);
       }
-      const SADV = { p: new Float32Array(NS * 3), n: new Float32Array(NS * 3) };
-      { const ig = new T.IcosahedronGeometry(0.62, 3), pa = ig.attributes.position, V = [];   // the printed shape: an irregular, faceted lump
+      let SADV; { const ig = new T.IcosahedronGeometry(0.62, 3), pa = ig.attributes.position, V = new Float32Array(pa.count * 3);   // the printed shape: an irregular, faceted lump
         const hq = k => { const x = Math.sin(k * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
         for (let k = 0; k < pa.count; k++) { const x = pa.getX(k), y = pa.getY(k), z = pa.getZ(k), d = 1 + 0.38 * (hq(Math.round((x * 7 + y * 13 + z * 5) * 10)) - 0.5) + 0.2 * Math.sin(x * 9) * Math.cos(z * 7);
-          V.push(x * d, Math.max(0, y * d * 0.8 + 0.5), z * d); }
-        const nt = V.length / 9, area = new Float32Array(nt), A = new T.Vector3(), B = new T.Vector3(), C = new T.Vector3(), N = new T.Vector3(), M = new T.Vector3();
-        let tot = 0;
-        for (let i = 0; i < nt; i++) { A.fromArray(V, i * 9); B.fromArray(V, i * 9 + 3); C.fromArray(V, i * 9 + 6); tot += area[i] = B.clone().sub(A).cross(C.clone().sub(A)).length() / 2; }
-        for (let k = 0, i = 0, acc = area[0]; k < NS; k++) {
-          const want = (k + rnd()) / NS * tot; while (acc < want && i < nt - 1) acc += area[++i];
-          A.fromArray(V, i * 9); B.fromArray(V, i * 9 + 3); C.fromArray(V, i * 9 + 6);
-          let u = rnd(), w = rnd(); if (u + w > 1) { u = 1 - u; w = 1 - w; }
-          M.copy(A).addScaledVector(B.clone().sub(A), u).addScaledVector(C.clone().sub(A), w);
-          N.copy(B).sub(A).cross(C.clone().sub(A)).normalize();
-          if (N.dot(M.clone().sub(new T.Vector3(0, 0.5, 0))) < 0) N.negate();
-          SADV.p.set([M.x, M.y, M.z], k * 3); SADV.n.set([N.x, N.y, N.z], k * 3);
-        } }
-      const obox = new T.Group(), oadv = new T.Group(); demo.add(obox, oadv);       // transforms only; the dots are the scan below
-      const MAXP = 5000, opos = new Float32Array(MAXP * 3), og = new T.BufferGeometry(); og.setAttribute('position', new T.BufferAttribute(opos, 3)); og.setDrawRange(0, 0);
-      const omat = new T.PointsMaterial({ color: 0x18181E, size: 0.06, sizeAttenuation: true }), opts = new T.Points(og, omat); opts.frustumCulled = false; demo.add(opts);
-      const cells = new Map(), v3 = new T.Vector3(), n3 = new T.Vector3(), nm = new T.Matrix3();
-      const scanObject = (Sm, obj, sx, sy, sz) => {
-        obj.updateMatrixWorld(true); nm.getNormalMatrix(obj.matrixWorld); cells.clear();
-        for (let k = 0; k < NS; k++) {
-          v3.fromArray(Sm.p, k * 3).applyMatrix4(obj.matrixWorld); n3.fromArray(Sm.n, k * 3).applyMatrix3(nm);
-          const dx = v3.x - sx, dy = v3.y - sy, dz = v3.z - sz;
-          if (n3.x * dx + n3.y * dy + n3.z * dz >= 0) continue;              // faces away from the sensor
-          const hd = Math.hypot(dx, dz), f = (Math.atan2(dy, hd) * 180 / Math.PI - ELO) / ESTEP, row = Math.round(f);
-          if (row < 0 || row >= DCH || Math.abs(f - row) > 0.2) continue;     // between two beams
-          const key = row * 8192 + (Math.round(Math.atan2(dx, -dz) / AZS) & 8191), d = hd * hd + dy * dy, o = cells.get(key);
-          if (!o || d < o[0]) cells.set(key, [d, v3.x, v3.y, v3.z]);         // one return per beam: the nearest surface
+          V.set([x * d, Math.max(0, y * d * 0.8 + 0.5), z * d], k * 3); }
+        SADV = sampleTris(V, null, NS); }
+      const obox = new T.Group(), oadv = new T.Group(); demo.add(obox, oadv);       // transforms only; the dots are the scan
+      // the car: solid, in the deck's blue, with the sensor on the roof
+      const dcar = new T.Group(); {
+        const M = I.meshes.ego, info = tripoV(M);
+        const body = tripoMesh(T, M, (g, a, o) => { const k = 0.5 + 0.7 * g; a[o] = Math.min(1, Bc.r * k + 0.05); a[o + 1] = Math.min(1, Bc.g * k + 0.07); a[o + 2] = Math.min(1, Bc.b * k + 0.04); });
+        body.material.transparent = false; body.castShadow = false;
+        const holder = new T.Group(); holder.add(body); body.position.set(-info.cx / 100, -info.y0 / 100, -info.cz / 100);
+        if (info.sw) holder.rotation.y = Math.PI / 2;                         // same turn as tripoV: lengthwise along z
+        dcar.add(holder);
+        const puck = new T.Mesh(new T.CylinderGeometry(0.17, 0.19, 0.24, 24), new T.MeshLambertMaterial({ color: 0xF4F4F6 }));
+        puck.position.set(0, info.h + 0.1, 0); dcar.add(puck);
+        dcar.userData.half = info.l / 2;
+      }
+      demo.add(dcar);
+      // the scan buffers: at most one return per beam and azimuth
+      const spos = new Float32Array(NC * 3), scol = new Float32Array(NC * 3), sgeo = new T.BufferGeometry();
+      sgeo.setAttribute('position', new T.BufferAttribute(spos, 3)); sgeo.setAttribute('color', new T.BufferAttribute(scol, 3)); sgeo.setDrawRange(0, 0);
+      const scanPts = new T.Points(sgeo, new T.PointsMaterial({ size: 0.055, vertexColors: true, sizeAttenuation: true })); scanPts.frustumCulled = false; demo.add(scanPts);
+      const dist = new Float32Array(NC), hitK = new Int8Array(NC);
+      const HS = [[0.2, 0.025, 0.02], [0.75, 0.14, 0.05], [1, 0.47, 0.1], [1, 0.86, 0.45]];
+      const heat = (v, o) => { v = v < 0 ? 0 : v > 1 ? 1 : v; const f = v * 3, i = f >= 3 ? 2 : Math.floor(f), u = f - i, A = HS[i], B = HS[i + 1];
+        scol[o] = A[0] + (B[0] - A[0]) * u; scol[o + 1] = A[1] + (B[1] - A[1]) * u; scol[o + 2] = A[2] + (B[2] - A[2]) * u; };
+      const RAD = 180 / Math.PI;
+      const hit = (x, y, z, sx, sz, kind) => {
+        const dx = x - sx, dz = z - sz, hd = Math.hypot(dx, dz); if (hd < 0.4 || hd > DMAX) return;
+        const row = Math.round((Math.atan2(y - SH, hd) * RAD - ELO) / ESTEP); if (row < 0 || row >= NB) return;
+        let col = Math.round(Math.atan2(dx, -dz) / AZS) % NA; if (col < 0) col += NA;
+        const c = row * NA + col; if (hd < dist[c]) { dist[c] = hd; hitK[c] = kind; }
+      };
+      const scanAll = (sx, sz, ob, OS) => {
+        dist.set(baseD); hitK.fill(-1);
+        for (let k = 0; k < NPS; k++) hit(PS[k * 3], PS[k * 3 + 1], PS[k * 3 + 2], sx, sz, 1);
+        ob.updateMatrixWorld(true); const e = ob.matrixWorld.elements;
+        for (let k = 0; k < NS; k++) { const x = OS[k * 3], y = OS[k * 3 + 1], z = OS[k * 3 + 2];
+          hit(e[0] * x + e[4] * y + e[8] * z + e[12], e[1] * x + e[5] * y + e[9] * z + e[13], e[2] * x + e[6] * y + e[10] * z + e[14], sx, sz, 0); }
+        let m = 0;
+        for (let c = 0; c < NC; c++) {
+          const K = hitK[c], d = dist[c]; if (K < 0 && !baseT[c]) continue;
+          const k = (c / NA) | 0, i = c - k * NA, x = sx + ASIN[i] * d, z = sz - ACOS[i] * d;
+          let y, v;
+          if (K >= 0) { y = SH + ETAN[k] * d; v = 0.98 - d * 0.009; }                       // objects return strongly
+          else if (baseT[c] === 2) { y = SH + ETAN[k] * d; const fl = ((y % 3.2) + 3.2) % 3.2, bay = ((z % 4.2) + 4.2) % 4.2;   // building fronts: glass returns weakly
+            v = (fl > 1.0 && fl < 2.4 && bay > 0.7 && bay < 3.3 && y > 0.6) ? 0.16 : 0.7 - d * 0.007; }
+          else { y = 0.01; const ax = Math.abs(x - DX);
+            v = ax > 5.55 ? 0.5 - d * 0.006 : ax > 5.15 ? 0.86 : (Math.abs(ax - 1.75) < 0.1 && (((z % 9) + 9) % 9) < 3) ? 0.96 : 0.62 - d * 0.0085; }
+          spos[m * 3] = x; spos[m * 3 + 1] = y; spos[m * 3 + 2] = z; heat(v, m * 3); m++;
         }
-        let m = 0; for (const o of cells.values()) { if (m >= MAXP) break; opos[m * 3] = o[1]; opos[m * 3 + 1] = o[2]; opos[m * 3 + 2] = o[3]; m++; }
-        og.setDrawRange(0, m); og.attributes.position.needsUpdate = true;
+        sgeo.setDrawRange(0, m); sgeo.attributes.position.needsUpdate = sgeo.attributes.color.needsUpdate = true;
       };
       let lastScan = '';
-      const obsBox = tubeBox(T, [-S0 / 2 - 0.12, 0, -S0 / 2 - 0.12], [S0 / 2 + 0.12, S0 + 0.12, S0 / 2 + 0.12], 0x2238E6, 0.035); obsBox.visible = false; obox.add(obsBox);
+      const obsBox = tubeBox(T, [-S0 / 2 - 0.12, 0, -S0 / 2 - 0.12], [S0 / 2 + 0.12, S0 + 0.12, S0 / 2 + 0.12], DET, 0.035); obsBox.visible = false; obox.add(obsBox);
       const obsTop = new T.Vector3(), DZ = new T.Vector3(DX, 0, 0);
       // sweep: 0..REVS turns of the beam; solid: opacity of the real world; cloud: 0 = intro camera, 1 = point cloud camera
       Object.assign(st, { r, scene, cam, geo, sg, pedBox, carBox, laser, demo: 0, obj: 'box', dcz: 6, ofz: 0, orot: 0, shake: 0, det: 0, stopZ: OZ + S0 / 2 + dcar.userData.half + 1.1, hitZ: OZ + 0.62 + dcar.userData.half, sweep: 0, solid: 1, cloud: 0, close: 0, spoof: 0, t0: performance.now(), shown: -1,
@@ -4772,21 +4801,19 @@ Deck.register('s92', {
         }
         if (st.demo) {                                                   // the demo street: three quarter view behind and right of the car
           const sx = (Math.random() - 0.5) * 0.5 * st.shake, sy = (Math.random() - 0.5) * 0.35 * st.shake;
-          px = DX + 1.5 + sx; py = 5.6 + sy; pz = st.dcz + 6.4; lx = DX + 0.2; ly = 0; lz = st.dcz - 6.8;   // high chase camera, like a LiDAR viewer: the rings around the car and the road ahead
+          px = DX + 0.9 + sx; py = 8.6 + sy; pz = st.dcz + 9.6; lx = DX + 0.2; ly = 0; lz = st.dcz - 6.5;   // high chase camera, like a LiDAR viewer: the empty circle round the car, the street ahead
         }
-        const fov = st.demo ? 50 : 38; if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
+        const fov = st.demo ? 54 : 38; if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); r.setClearColor(st.demo ? 0x08080B : 0xffffff, 1); }
         cam.position.set(px, py, pz); cam.lookAt(lx, ly, lz);
         demo.visible = !!st.demo;
         if (st.demo) {
-          dcar.position.set(DX, 0, st.dcz); gnd.position.set(DX, 0, st.dcz);
+          dcar.position.set(DX, 0, st.dcz);
           const ob = st.obj === 'box' ? obox : oadv; obox.visible = st.obj === 'box'; oadv.visible = st.obj === 'adv';
           ob.position.set(DX, st.obj === 'adv' ? 0.25 * Math.sin(Math.PI * Math.min(1, st.orot)) : 0, OZ - st.ofz); ob.rotation.set(st.orot * 1.3, st.orot * 0.6, st.orot * 0.9);
           obsBox.visible = st.obj === 'box' && st.det > 0;
           const sk = st.obj + st.dcz.toFixed(3) + '/' + st.ofz.toFixed(3) + '/' + st.orot.toFixed(3);
           if (sk !== lastScan) {                                         // rescan only when something moved
-            lastScan = sk; omat.color.set(st.obj === 'box' ? 0x18181E : 0xE0301E);
-            scanObject(st.obj === 'box' ? SBOX : SADV, ob, DX, SH, st.dcz);
-            shadeGround(st.dcz, DX, OZ - st.ofz, st.obj === 'box' ? S0 : 1.05, st.obj === 'box' ? S0 * 0.6 : 0.7);
+            lastScan = sk; scanAll(DX, st.dcz, ob, st.obj === 'box' ? SBOX : SADV);
           }
           obsTop.set(DX, 1.35, OZ - st.ofz);
           place(c.q('.t-obs'), obsTop); place(c.q('.t-adv'), obsTop);
