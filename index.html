@@ -2146,7 +2146,7 @@ body.presenting #presenter{display:block}
 
   <aside class="notes">Before you go. Anything that goes into your system can manipulate it. [click] Today we saw three families. Tiny changes: a pixel, a character, a sticker, a sound. Words: a label, a bio, an email that become commands. Both at inference time. And data: poison goes in at training time, and private data and IP come out after. [click] And we did not even cover AI trojans, hidden triggers planted during training; AI malware, which uses a language model to adapt; secret loyalties, a model with a hidden agenda; deepfakes and cloned voices for fraud; jailbreaks; membership inference, finding out whether your data was used for training; sponge attacks that burn compute and money; and agents tricking other agents.</aside>
 </section>
-<section class="slide" data-id="s29" data-bleed="k" data-seconds="50" data-title="Break it before someone else does">
+<section class="slide" data-id="s29" data-bleed="k" data-seconds="42" data-title="Break it before someone else does">
   <style>
     .s29 .st{position:absolute;left:120px;margin:0;color:#fff;white-space:nowrap}
     .s29 .s1{top:236px;font:600 92px/1.05 var(--sans);letter-spacing:-.045em}
@@ -2154,11 +2154,11 @@ body.presenting #presenter{display:block}
     .s29 .s2{top:236px;font:600 76px/1.08 var(--sans);letter-spacing:-.04em;color:#fff}
     .s29 .mt{position:absolute;left:120px;color:#fff;white-space:nowrap}
     .s29 .mt .ml{font:500 22px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
-    .s29 .mt .mv{margin-top:18px;font:600 96px/1 var(--sans);letter-spacing:-.045em}
+    .s29 .mt .mv{margin-top:14px;font:600 72px/1 var(--sans);letter-spacing:-.04em}
     .s29 .mt.old .mv{color:rgba(255,255,255,.42)}
     .s29 .mt.new .ml{color:var(--A)}
     .s29 .mt.new .mv em{font-style:normal;color:var(--A)}
-    .s29 .crit{position:absolute;left:120px;top:780px;margin:0;font:500 44px/1.25 var(--sans);letter-spacing:-.015em;color:rgba(255,255,255,.8);white-space:nowrap}
+    .s29 .crit{position:absolute;left:120px;top:666px;margin:0;font:500 36px/1.25 var(--sans);letter-spacing:-.015em;color:rgba(255,255,255,.8);white-space:nowrap}
     .s29 .crit b{font-weight:600;color:#fff}
     .s29 .mods{position:absolute;left:120px;top:470px;width:1680px;display:flex;gap:20px}
     .s29 .md{flex:1;padding-top:18px;position:relative}
@@ -2172,9 +2172,10 @@ body.presenting #presenter{display:block}
     .s29 .q{position:absolute;left:120px;top:680px;margin:0;font:600 64px/1.1 var(--sans);letter-spacing:-.035em;color:#fff;white-space:nowrap}
     .s29 .q2{position:absolute;left:120px;top:770px;margin:0;font:600 64px/1.1 var(--sans);letter-spacing:-.035em;color:var(--A);white-space:nowrap}
 
-    .s29 .close{position:absolute;left:120px;top:260px;color:#fff;white-space:nowrap}
-    .s29 .close .l1{font:500 80px/1 var(--sans);letter-spacing:-.04em;color:rgba(255,255,255,.72)}
-    .s29 .close .l2{margin-top:44px;font:700 168px/1 var(--sans);letter-spacing:-.05em;color:#fff}
+    .s29 .close{position:absolute;left:120px;top:770px;color:#fff;white-space:nowrap}
+    .s29 .close .ln{position:absolute;left:0;top:-34px;width:1680px;height:1px;background:rgba(255,255,255,.22)}
+    .s29 .close .l1{font:500 44px/1 var(--sans);letter-spacing:-.02em;color:rgba(255,255,255,.72)}
+    .s29 .close .l2{margin-top:24px;font:700 104px/1 var(--sans);letter-spacing:-.05em;color:#fff}
     .s29 .close .l2 em{font-style:normal;color:var(--A)}
     .s29 .ty{position:absolute;left:108px;top:236px;font:600 300px/1 var(--sans);letter-spacing:-.05em;white-space:nowrap;color:#fff}
     .s29 .ty em{font-style:normal;color:var(--A)}
@@ -2190,34 +2191,18 @@ body.presenting #presenter{display:block}
     <div class="bg-grid hid"></div>
     <div class="bg-glow hid"></div>
 
-    <!-- part 1: what to remember -->
-    <div class="pt1">
+    <!-- one view, built in two clicks: who will probe, what decides trust, what to do -->
+    <div class="all">
       <div class="mono-kick kk hid" style="left:120px;top:150px"><i></i>And someone will try</div>
       <p class="st s2 hid">People, and AI agents, <em>will probe</em> your systems.</p>
-      <div class="mods hid">
-        <div class="md g"><div class="mn">Text</div><div class="ms">guardrails</div></div>
-        <div class="md p"><div class="mn">Images</div><div class="ms">some moderation</div></div>
-        <div class="md u"><div class="mn">Audio</div><div class="ms">unexplored</div></div>
-        <div class="md u"><div class="mn">Music</div><div class="ms">unexplored</div></div>
-        <div class="md u"><div class="mn">Video</div><div class="ms">unexplored</div></div>
-        <div class="md u"><div class="mn">3D</div><div class="ms">unexplored</div></div>
-      </div>
-      <p class="q hid">Seen a guardrail for music files?</p>
-      <p class="q2 hid">Me neither.</p>
-    </div>
-
-    <!-- part 2: as AI matures, the race moves -->
-    <div class="mat">
-      <div class="mono-kick mk2 hid" style="left:120px;top:150px"><i></i>As AI matures</div>
-      <div class="mt old m1 hid" style="top:250px"><div class="ml">Table stakes</div><div class="mv">Accuracy. Cost. Speed.</div></div>
-      <div class="mt new m2 hid" style="top:470px"><div class="ml">What decides who we trust</div><div class="mv">Security. Safety. <em>Robustness.</em></div></div>
+      <div class="mt old m1 hid" style="top:372px"><div class="ml">As AI matures, table stakes</div><div class="mv">Accuracy. Cost. Speed.</div></div>
+      <div class="mt new m2 hid" style="top:514px"><div class="ml">What decides who we trust</div><div class="mv">Security. Safety. <em>Robustness.</em></div></div>
       <p class="crit hid">Most teams measure the first row. <b>Few measure the second.</b></p>
-    </div>
-
-    <!-- part 3: the take-home line -->
-    <div class="close">
-      <div class="l1 hid">Your system might be brittle.</div>
-      <div class="l2 hid">Break it before<br>someone <em>else</em> does.</div>
+      <div class="close">
+        <div class="ln hid"></div>
+        <div class="l1 hid">Your system might be brittle.</div>
+        <div class="l2 hid">Break it before someone <em>else</em> does.</div>
+      </div>
     </div>
 
     <!-- part 4: thanks, mirroring the title slide -->
@@ -2231,7 +2216,7 @@ body.presenting #presenter{display:block}
     <img class="abs logo hid" data-src="a/real/aws_logo_white.13f40752ec.svg" alt="AWS">
   </div>
 
-  <aside class="notes">And someone will try. People, and more and more AI agents, probing your systems all day. [click] Most guardrails today are built for text. Images get some content moderation. Audio, music, video, 3D: mostly unexplored. [click] Have you seen a guardrail for music files? Me neither. [click] As AI matures, accuracy, cost and speed become table stakes. What will decide who we trust is security, safety and robustness. Most teams measure the first row. Few measure the second. [click] Your system might be brittle, and you might not know. Break it before someone else does. [click] Thank you. And my trap is still in my bio: if your bot sends me a haiku, I will know.</aside>
+  <aside class="notes">And someone will try. People, and more and more AI agents, probing your systems all day. [click] As AI matures, accuracy, cost and speed become table stakes. What will decide who we trust is security, safety and robustness. Most teams measure the first row. Few measure the second. [click] Your system might be brittle, and you might not know. Break it before someone else does. [click] Thank you. And my trap is still in my bio: if your bot sends me a haiku, I will know.</aside>
 </section>
 <section class="slide" data-id="s95" data-bleed="k" data-seconds="0" data-title="Appendix">
   <style>
@@ -6290,33 +6275,20 @@ Deck.register('s29', {
     await FX.in(c.q('.s2'), { y: 40, dur: 750, delay: 250 });
   },
   beats: [
-    // 1: where the guardrails are
+    // 1: as AI matures: table stakes, then what decides trust
     async (c) => {
-      const m = c.q('.mods'); m.style.opacity = 1;
-      await FX.in(c.qa('.md'), { y: 18, dur: 450, stagger: 110 });
+      await FX.in(c.q('.m1'), { y: 24, dur: 600 });
+      await FX.in(c.q('.m2'), { y: 24, dur: 600, delay: 300 });
+      await FX.in(c.q('.crit'), { y: 12, dur: 500, delay: 300 });
     },
-    // 2: music
+    // 2: the take-home line, on the same view
     async (c) => {
-      await FX.in(c.q('.q'), { y: 14, dur: 550 });
-      await FX.wait(600);
-      await FX.in(c.q('.q2'), { y: 10, dur: 450 });
+      FX.fade(c.q('.close .ln'), 1, { dur: 500 });
+      await FX.in(c.qa('.close .l1, .close .l2'), { y: 30, dur: 700, stagger: 400 });
     },
-    // 3: as AI matures: table stakes, then what decides trust
+    // 3: thank you
     async (c) => {
-      await FX.out(c.q('.pt1'), { y: -20, dur: 450 });
-      FX.in(c.q('.mk2'), { y: 10, dur: 500 });
-      await FX.in(c.q('.m1'), { y: 24, dur: 650 });
-      await FX.in(c.q('.m2'), { y: 24, dur: 650, delay: 350 });
-      await FX.in(c.q('.crit'), { y: 12, dur: 550, delay: 400 });
-    },
-    // 4: the take-home line
-    async (c) => {
-      await FX.out(c.q('.mat'), { y: -20, dur: 450 });
-      await FX.in(c.qa('.close .l1, .close .l2'), { y: 40, dur: 750, stagger: 450 });
-    },
-    // 5: thank you
-    async (c) => {
-      await FX.out(c.q('.close'), { y: -20, dur: 450 });
+      await FX.out(c.q('.all'), { y: -20, dur: 450 });
       FX.in(c.q('.mini'), { y: 10, dur: 600 });
       await FX.in(c.q('.ty'), { y: 60, dur: 900 });
       FX.in(c.q('.trap'), { y: 16, dur: 600 });
